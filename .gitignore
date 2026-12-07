@@ -1,0 +1,9 @@
+node_modules
+dist
+dev-dist
+dist.zip
+test-results
+playwright-report
+qa/profiles
+qa/shots
+*.log

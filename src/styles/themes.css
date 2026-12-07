@@ -1,0 +1,140 @@
+/* Theme token sets. Every theme must define every variable below. Contrast pairs checked for WCAG AA:
+   --ink on --bg / --panel, --accent-ink on --accent, --paper-ink on --paper. */
+
+:root,
+[data-theme='home'],
+[data-theme='sample'] {
+  --bg: #1d1a22;
+  --bg-img: radial-gradient(ellipse at 20% 0%, #3a2a44 0%, transparent 60%), radial-gradient(ellipse at 90% 100%, #2c3a44 0%, transparent 55%);
+  --panel: #2a2530;
+  --panel-2: #342e3b;
+  --border: #4d4458;
+  --ink: #f3ece2;
+  --ink-soft: #c9bfb2;
+  --accent: #f2b45a;
+  --accent-ink: #231a10;
+  --accent-2: #e58fa8;
+  --ok: #8fd694;
+  --bad: #ff9a8a;
+  --focus: #9fd3ff;
+  --font-head: 'Cinzel', Georgia, serif;
+  --font-body: 'Lora', Georgia, serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  --radius: 14px;
+  --shadow: 0 8px 28px rgba(0, 0, 0, 0.35);
+  --paper: #f4ecdc;
+  --paper-ink: #2a2118;
+  --paper-line: rgba(80, 60, 40, 0.18);
+  --scene-1: #2a2233;
+  --scene-2: #43374f;
+  --scene-3: #6d5c7a;
+  --scene-accent: #f2b45a;
+  --scene-glow: #ffe2a8;
+  --icon-fill: #f2b45a;
+  --head-transform: none;
+  --head-spacing: 0.02em;
+}
+
+/* ---------- Fantasy: parchment & ink ---------- */
+[data-theme='fantasy'] {
+  --bg: #e9dcc0;
+  --bg-img:
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .45  0 0 0 0 .32  0 0 0 0 .18  0 0 0 .16 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"),
+    radial-gradient(ellipse at 50% 40%, #f3e8cf 0%, #e2cfa8 70%, #cfb685 100%);
+  --panel: #f6eedb;
+  --panel-2: #efe2c4;
+  --border: #9c7b4a;
+  --ink: #2b1d12;
+  --ink-soft: #5a4430;
+  --accent: #7a1f1f;
+  --accent-ink: #fbf1dc;
+  --accent-2: #2f5d50;
+  --ok: #2f6b3a;
+  --bad: #9b2b1e;
+  --focus: #1f5fbf;
+  --font-head: 'Cinzel', Georgia, serif;
+  --font-body: 'Crimson Pro', Georgia, serif;
+  --radius: 6px;
+  --shadow: 0 2px 0 rgba(90, 60, 30, 0.25), 0 10px 24px rgba(70, 45, 20, 0.18);
+  --paper: #fbf3df;
+  --paper-ink: #2b1d12;
+  --paper-line: rgba(122, 31, 31, 0.15);
+  --scene-1: #3a2a3e;
+  --scene-2: #5d4458;
+  --scene-3: #8c6a5c;
+  --scene-accent: #c8743a;
+  --scene-glow: #f6d78a;
+  --icon-fill: #c8743a;
+  --head-spacing: 0.04em;
+}
+
+/* ---------- Noir: art-deco, black & brass ---------- */
+[data-theme='noir'] {
+  --bg: #121114;
+  --bg-img:
+    repeating-linear-gradient(45deg, rgba(184, 150, 62, 0.05) 0 2px, transparent 2px 22px),
+    repeating-linear-gradient(-45deg, rgba(184, 150, 62, 0.05) 0 2px, transparent 2px 22px),
+    radial-gradient(ellipse at 50% 0%, #2a2630 0%, #121114 70%);
+  --panel: #1d1b20;
+  --panel-2: #26232a;
+  --border: #8a7134;
+  --ink: #efe7d6;
+  --ink-soft: #bdb29c;
+  --accent: #d9b45a;
+  --accent-ink: #18140a;
+  --accent-2: #c25a5a;
+  --ok: #9fd49a;
+  --bad: #ff8f80;
+  --focus: #8fd0ff;
+  --font-head: 'Limelight', Georgia, serif;
+  --font-body: 'Lora', Georgia, serif;
+  --radius: 2px;
+  --shadow: 0 0 0 1px rgba(217, 180, 90, 0.25), 0 12px 30px rgba(0, 0, 0, 0.5);
+  --paper: #efe6d2;
+  --paper-ink: #1d1a14;
+  --paper-line: rgba(30, 26, 20, 0.15);
+  --scene-1: #17161a;
+  --scene-2: #2c2a31;
+  --scene-3: #4a4550;
+  --scene-accent: #b8963e;
+  --scene-glow: #f0c766;
+  --icon-fill: #b8963e;
+  --head-transform: uppercase;
+  --head-spacing: 0.08em;
+}
+
+/* ---------- Sci-fi: cozy-cyber ---------- */
+[data-theme='scifi'] {
+  --bg: #0e1130;
+  --bg-img:
+    radial-gradient(circle at 15% 20%, rgba(255, 143, 208, 0.18) 0%, transparent 35%),
+    radial-gradient(circle at 85% 80%, rgba(110, 230, 255, 0.16) 0%, transparent 40%),
+    linear-gradient(rgba(140, 160, 255, 0.05) 1px, transparent 1px) 0 0 / 28px 28px,
+    linear-gradient(90deg, rgba(140, 160, 255, 0.05) 1px, transparent 1px) 0 0 / 28px 28px,
+    #0e1130;
+  --panel: #171b44;
+  --panel-2: #1f2456;
+  --border: #4f5bb5;
+  --ink: #eef0ff;
+  --ink-soft: #b9bfe8;
+  --accent: #7ee7ff;
+  --accent-ink: #06243a;
+  --accent-2: #ff8fd0;
+  --ok: #8ef0b0;
+  --bad: #ff9fb0;
+  --focus: #ffe36e;
+  --font-head: 'Orbitron', system-ui, sans-serif;
+  --font-body: 'Space Grotesk', system-ui, sans-serif;
+  --radius: 16px;
+  --shadow: 0 0 0 1px rgba(126, 231, 255, 0.18), 0 10px 30px rgba(0, 0, 20, 0.5);
+  --paper: #0b1a2a;
+  --paper-ink: #c6ffe9;
+  --paper-line: rgba(126, 231, 255, 0.15);
+  --scene-1: #0c0f24;
+  --scene-2: #222a66;
+  --scene-3: #4656b0;
+  --scene-accent: #ff8fd0;
+  --scene-glow: #7ee7ff;
+  --icon-fill: #ff8fd0;
+  --head-spacing: 0.06em;
+}

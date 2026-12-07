@@ -1,0 +1,13 @@
+import { chromium, devices } from '@playwright/test';
+const b = await chromium.launch();
+const ctx = await b.newContext({ ...devices['Pixel 7'], viewport: { width: 390, height: 844 } });
+const p = await ctx.newPage();
+await p.goto('http://localhost:4317/?dev=1');
+await p.getByTestId('case-sample-cookie').click();
+await p.getByTestId('start').click();
+await p.getByTestId('class-0-rogue').click(); await p.getByTestId('class-1-cleric').click(); await p.getByTestId('classes-ready').click();
+await p.getByTestId('skip-intro').click(); await p.getByTestId('begin').click();
+console.log(await p.evaluate(() => { const n = document.querySelector('.tabbar'); const cs = getComputedStyle(n); const r = n.getBoundingClientRect(); return { pos: cs.position, z: cs.zIndex, top: r.top, h: r.height, w: r.width, inner: innerHeight }; }));
+console.log(await p.evaluate(() => [...document.querySelectorAll('body *')].filter(e => e.getBoundingClientRect().right > 392).slice(0,8).map(e => e.tagName + '.' + e.className + ' ' + Math.round(e.getBoundingClientRect().right))));
+await p.screenshot({ path: 'qa/probe.png' });
+await b.close();
