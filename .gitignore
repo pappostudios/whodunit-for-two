@@ -7,3 +7,4 @@ playwright-report
 qa/profiles
 qa/shots
 *.log
+qa/dist-pt

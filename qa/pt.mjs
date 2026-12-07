@@ -18,7 +18,7 @@ import { spawn } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 
-const BASE = process.env.PT_URL || 'http://localhost:4317/';
+const BASE = process.env.PT_URL || 'http://127.0.0.1:4400/';
 const [profile, cmd, ...args] = process.argv.slice(2);
 if (!profile || !cmd) {
   console.log('usage: node qa/pt.mjs <profile> <start|look|click|clicktext|type|key|scroll|shot|reload|stop> [args]');
@@ -82,6 +82,11 @@ if (cmd === 'stop') {
   try {
     const { browser } = await connect();
     await browser.close();
+  } catch {
+    /* already gone */
+  }
+  try {
+    if (cfg.pid) process.kill(cfg.pid);
   } catch {
     /* already gone */
   }
