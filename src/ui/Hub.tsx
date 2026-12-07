@@ -35,6 +35,10 @@ export function Hub() {
   const has = hasFn(state);
   const ch = def.chapters[state.chapter - 1];
   const status = objectiveStatus(ch, state);
+  const nextObjective = status.find((x) => !x.done);
+  const [objOpen, setObjOpen] = useState(() =>
+    typeof window === 'undefined' || !window.matchMedia ? true : window.matchMedia('(min-width: 700px)').matches,
+  );
   const allDone = status.every((s) => s.done);
   const needCheckpoint = allDone && !!ch.checkpoint && state.chapter < 3 && !has(checkpointKey(ch.n));
   const unseen = def.evidence.some((e) => has(e.id) && !state.seen.includes(e.id));
@@ -97,8 +101,13 @@ export function Hub() {
 
       <div className="content">
       <section className="objectives" aria-label={t('objectives')}>
-        <details open>
-          <summary>{t('objectives')} <span className="muted small-text">({status.filter((s) => s.done).length}/{status.length})</span></summary>
+        <details open={objOpen} onToggle={(e) => setObjOpen((e.currentTarget as HTMLDetailsElement).open)}>
+          <summary>
+            {t('objectives')} <span className="muted small-text">({status.filter((s) => s.done).length}/{status.length})</span>
+            {!objOpen && nextObjective && (
+              <span className="obj-next"> · <Rich text={nextObjective.o.label} className="inline-rich" /></span>
+            )}
+          </summary>
           <ul>
             {status.map(({ o, done }) => (
               <li key={o.id} className={done ? 'done' : ''}>

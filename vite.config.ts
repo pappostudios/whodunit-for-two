@@ -11,8 +11,8 @@ export default defineConfig({
       injectRegister: 'auto',
       includeAssets: ['favicon.svg', 'icons/*.png'],
       manifest: {
-        name: 'Clue & Company — Date-Night Mysteries',
-        short_name: 'Clue & Co.',
+        name: 'Whodunit for Two — Date-Night Mysteries',
+        short_name: 'Whodunit',
         description: 'Co-op murder mysteries for two detectives on one screen.',
         theme_color: '#2b1d14',
         background_color: '#1a1410',

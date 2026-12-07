@@ -3,7 +3,7 @@ import type { ThemeId } from '../engine/types';
 /** Cover art for case cards on the home screen. viewBox 300x170. */
 export function CaseArt({ theme, label }: { theme: ThemeId; label: string }) {
   return (
-    <svg viewBox="0 0 300 170" className="case-art" role="img" aria-label={label} preserveAspectRatio="xMidYMid slice">
+    <svg viewBox="0 0 300 170" className="case-art" {...(label ? { role: 'img', 'aria-label': label } : { 'aria-hidden': true })} preserveAspectRatio="xMidYMid slice">
       {theme === 'fantasy' && (
         <>
           <defs>

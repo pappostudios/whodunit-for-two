@@ -156,7 +156,8 @@ label { font-weight: 600; }
 .objectives li.done { color: var(--ink-soft); text-decoration: line-through; }
 .objectives li.done::before { content: '◆ '; color: var(--ok); }
 .objectives .cta { margin-top: 0.5rem; }
-.objectives summary { cursor: pointer; font-weight: 700; min-height: 32px; display: flex; align-items: center; gap: 0.5rem; }
+.objectives summary { cursor: pointer; font-weight: 700; min-height: 44px; display: flex; align-items: center; gap: 0.5rem; }
+.objectives .obj-next { flex: 1; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-weight: 400; font-size: 0.9rem; color: var(--ink-soft); }
 
 .main { padding: 1rem 0.8rem 6rem; max-width: 1100px; width: 100%; margin: 0 auto; }
 .tabbar {

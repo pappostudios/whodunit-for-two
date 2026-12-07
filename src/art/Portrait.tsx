@@ -29,8 +29,7 @@ export function Portrait({ spec, size = 120, label, bg = true }: { spec: Portrai
       viewBox="0 0 120 140"
       width={size}
       height={(size * 140) / 120}
-      role="img"
-      aria-label={label}
+      {...(label ? { role: 'img', 'aria-label': label } : { 'aria-hidden': true })}
       className="portrait"
     >
       {bg && (

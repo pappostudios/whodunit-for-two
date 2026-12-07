@@ -1,4 +1,4 @@
-# Clue & Company — Design
+# Whodunit for Two — Design
 
 A co-op, two-player, one-screen murder mystery for date night. Static web app, offline PWA, no backend.
 

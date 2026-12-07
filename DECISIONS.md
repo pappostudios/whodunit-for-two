@@ -11,3 +11,5 @@
 9. **Fonts:** latin subsets only (Cinzel, Crimson Pro, Limelight, Lora, Orbitron, Space Grotesk, JetBrains Mono), all OFL via @fontsource.
 10. **Mobile layout bug fix:** grid column uses minmax(0,1fr) to stop the sticky header from widening the layout viewport.
 11. No netlify/vercel/gh CLI is installed → deploy path is DEPLOY.md + dist.zip.
+12. **App name:** renamed from a working title that echoed a trademarked board game to **Whodunit for Two** (generic, original).
+13. **Case authoring:** noir and sci-fi case data were drafted by authoring subagents from my bibles in `_author/`, each restricted to its own case folder, then reviewed and validated by me.

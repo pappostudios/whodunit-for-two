@@ -352,7 +352,7 @@ export const SCENE_NAMES = Object.keys(SCENES);
 
 export function Scene({ kind, label }: { kind: string; label?: string }) {
   return (
-    <svg className="scene" viewBox="0 0 320 160" preserveAspectRatio="xMidYMid slice" role="img" aria-label={label}>
+    <svg className="scene" viewBox="0 0 320 160" preserveAspectRatio="xMidYMid slice" {...(label ? { role: 'img', 'aria-label': label } : { 'aria-hidden': true })}>
       {SCENES[kind] ?? SCENES.study}
     </svg>
   );

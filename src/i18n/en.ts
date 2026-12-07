@@ -1,6 +1,6 @@
 /** English UI strings. Placeholders use {name}. */
 const en = {
-  appName: 'Clue & Company',
+  appName: 'Whodunit for Two',
   appTagline: 'Murder mysteries for two detectives and one screen.',
   // Home
   chooseCase: 'Choose your case',
