@@ -97,10 +97,10 @@ export function validateCase(def: CaseDef): ValidationReport {
       checkReq(p.requires, `present ${s.id}/${p.evidence}`);
       checkGrants(p.grants, `present ${s.id}/${p.evidence}`);
     }
-    const seen = new Set<string>();
+    const unconditional = new Set<string>();
     for (const p of s.presents) {
-      if (!p.requires && seen.has(p.evidence)) warnings.push(`present ${s.id}/${p.evidence} declared twice without requires`);
-      seen.add(p.evidence);
+      if (unconditional.has(p.evidence)) warnings.push(`present ${s.id}/${p.evidence} follows an unconditional entry and can never trigger`);
+      if (!p.requires) unconditional.add(p.evidence);
     }
   }
   for (const c of def.combos) {
@@ -312,7 +312,7 @@ export function validateCase(def: CaseDef): ValidationReport {
     const r2 = deduce(def, (x) => s2.keys.has(x));
     if (r2.remaining.length !== 1 || r2.remaining[0] !== acc.solution.culprit || !r2.establishedAll) fragile.push(k);
   }
-  info.push(`progression gates (guaranteed by objectives): ${gates.length}`);
+  info.push(`progression gates (guaranteed by objectives): ${gates.length} [${gates.join(', ')}]`);
   fragile.forEach((k) => (strict ? errors : warnings).push(`missing clue "${k}" alone makes the case unsolvable`));
 
   /* ---------- red herrings ---------- */
