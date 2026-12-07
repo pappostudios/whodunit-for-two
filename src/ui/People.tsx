@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Portrait } from '../art/Portrait';
 import { Icon } from '../art/Icon';
-import { doPresent, doTopic, hasFn, leadIndex, presentReaction, suspectVisible, topicOpen } from '../engine/engine';
+import { doPresent, doTopic, hasFn, leadIndex, presentEntry, presentId, presentReaction, suspectVisible, topicOpen } from '../engine/engine';
 import type { Line, Suspect } from '../engine/types';
 import { t } from '../i18n';
 import { Rich, useGame } from './common';
@@ -145,7 +145,7 @@ function SuspectView({ s, nav }: { s: Suspect; nav: HubNav }) {
           <div className="card-grid tight">
             {held.map((ev) => {
               const reacts = !!presentReaction(s, ev.id, has);
-              const done = state.done.includes(`present:${s.id}:${ev.id}`);
+              const done = reacts && state.done.includes(presentId(s.id, ev.id, presentEntry(s, ev.id, has)));
               return (
                 <button
                   key={ev.id}

@@ -51,7 +51,7 @@ export const checkpointKey = (n: number) => `checkpoint${n}`;
 export type Action =
   | { type: 'spot'; loc: string; spot: string }
   | { type: 'topic'; suspect: string; topic: string }
-  | { type: 'present'; suspect: string; evidence: string }
+  | { type: 'present'; suspect: string; evidence: string; entry?: number }
   | { type: 'combo'; combo: string }
   | { type: 'puzzle'; puzzle: string }
   | { type: 'checkpoint'; chapter: number };
@@ -60,7 +60,7 @@ export function actionId(a: Action): string {
   switch (a.type) {
     case 'spot': return `spot:${a.spot}`;
     case 'topic': return `topic:${a.suspect}:${a.topic}`;
-    case 'present': return `present:${a.suspect}:${a.evidence}`;
+    case 'present': return presentId(a.suspect, a.evidence, a.entry ?? 0);
     case 'combo': return `combo:${a.combo}`;
     case 'puzzle': return `puzzle:${a.puzzle}`;
     case 'checkpoint': return `checkpoint:${a.chapter}`;
@@ -81,6 +81,15 @@ export function topicOpen(s: Suspect, t: Topic, has: (k: string) => boolean) {
 }
 export function presentReaction(s: Suspect, evidenceId: string, has: (k: string) => boolean): Present | undefined {
   return s.presents.find((p) => p.evidence === evidenceId && evalReq(p.requires, has));
+}
+/** Index (among this suspect's entries for that evidence) of the reaction the game would play now, or -1. */
+export function presentEntry(s: Suspect, evidenceId: string, has: (k: string) => boolean): number {
+  const list = s.presents.filter((p) => p.evidence === evidenceId);
+  return list.findIndex((p) => evalReq(p.requires, has));
+}
+/** Done-id of a present reaction. Entry 0 keeps the short id; later (conditional) entries are distinct actions. */
+export function presentId(suspectId: string, evidenceId: string, entry: number) {
+  return entry > 0 ? `present:${suspectId}:${evidenceId}#${entry}` : `present:${suspectId}:${evidenceId}`;
 }
 export function comboFor(def: CaseDef, a: string, b: string, has: (k: string) => boolean): Combo | undefined {
   return def.combos.find(
@@ -116,10 +125,15 @@ export function listActions(def: CaseDef, has: (k: string) => boolean): ActionIn
     for (const t of s.topics) {
       if (evalReq(t.requires, has)) out.push({ action: { type: 'topic', suspect: s.id, topic: t.id }, grants: t.grants ?? [] });
     }
+    const seenEv = new Set<string>();
     for (const p of s.presents) {
-      if (has(p.evidence) && evalReq(p.requires, has)) {
-        out.push({ action: { type: 'present', suspect: s.id, evidence: p.evidence }, grants: p.grants ?? [] });
-      }
+      if (seenEv.has(p.evidence) || !has(p.evidence)) continue;
+      seenEv.add(p.evidence);
+      // Only the reaction the game would actually play (first matching entry) is available.
+      const entry = presentEntry(s, p.evidence, has);
+      if (entry < 0) continue;
+      const r = s.presents.filter((x) => x.evidence === p.evidence)[entry];
+      out.push({ action: { type: 'present', suspect: s.id, evidence: p.evidence, entry }, grants: r.grants ?? [] });
     }
   }
   for (const c of def.combos) {
@@ -319,7 +333,7 @@ export function doPresent(def: CaseDef, state: GameState, suspectId: string, evi
     const line = s.shrug[hashStr(suspectId + evidenceId) % s.shrug.length] ?? '...';
     return { state, newKeys: [], lines: [line], ok: false };
   }
-  const g = grant(markDone(state, `present:${s.id}:${evidenceId}`), r.grants);
+  const g = grant(markDone(state, presentId(s.id, evidenceId, presentEntry(s, evidenceId, has))), r.grants);
   return { state: advance(def, g.state), newKeys: g.newKeys, lines: r.lines, ok: true };
 }
 

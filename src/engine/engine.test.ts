@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import sample from '../cases/sample/case';
 import {
   type GameState, accusationOpen, beginNextChapter, computeScore, doAccuse, doCheckpoint, doCombine, doPresent, doPuzzle,
-  doSpot, doTopic, fmt, hasFn, newGame, simulate, takeHint, detectLies, arcaneSight, track, currentHintTargets,
+  doSpot, doTopic, fmt, hasFn, newGame, simulate, takeHint, detectLies, arcaneSight, track, currentHintTargets, listActions, actionId,
 } from './engine';
 import { evalReq, mustKeys, normalizeAnswer } from './req';
 import { validateCase } from './validate';
@@ -119,5 +119,33 @@ describe('simulation & validation', () => {
   it('validator catches two culprits', () => {
     const two = { ...sample, logic: { ...sample.logic, dog: {} } };
     expect(validateCase(two).errors.join()).toMatch(/2 suspects standing/);
+  });
+});
+
+describe('present reactions', () => {
+  it('a conditional reaction that unlocks later is a separate action from the earlier one', () => {
+    const def = {
+      ...sample,
+      suspects: sample.suspects.map((s) =>
+        s.id === 'sis'
+          ? {
+              ...s,
+              presents: [
+                { evidence: 'crumbs', requires: 'f-sis-den', lines: ['Later line.'], grants: ['f-sis-caught'] },
+                { evidence: 'crumbs', lines: ['Early line.'], grants: [] },
+              ],
+            }
+          : s,
+      ),
+    };
+    let st: GameState = { ...fresh(), keys: ['crumbs'] };
+    const first = doPresent(def, st, 'sis', 'crumbs');
+    expect(first.ok).toBe(true);
+    st = { ...first.state, keys: [...first.state.keys, 'f-sis-den'] };
+    const ids = listActions(def, hasFn(st)).map((a) => actionId(a.action));
+    expect(ids).toContain('present:sis:crumbs');
+    expect(st.done).toContain('present:sis:crumbs#1');
+    const second = doPresent(def, st, 'sis', 'crumbs');
+    expect(second.newKeys).toContain('f-sis-caught');
   });
 });

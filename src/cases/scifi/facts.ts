@@ -1,0 +1,122 @@
+import type { Contradiction, Fact } from '../../engine/types';
+
+/* Places used on the timeline (must match truth[].where):
+   office, corridor, teahouse, garden, infirmary, docking, quarters, deck.
+   All times are Station Time (ST) in minutes after midnight; Garden Time = ST + 40. */
+
+export const facts: Fact[] = [
+  /* ---------- Chapter 1 ---------- */
+  { id: 'f-rhee-brief', kind: 'story', text: 'Marshal Ada Rhee, two days away by patrol cutter, has deputised you over the comm link: find out what happened to Director Voss before the supply shuttle arrives and everyone scatters. PIP, the station AI, will open whatever needs opening.' },
+  { id: 'f-found', kind: 'clue', text: 'Director Voss missed her 22:30 Aurora Speech. PIP opened her office door and found her in her tea nook. Dr Ferreira and Chief Quintero were there within two minutes.', time: { start: 1352 }, place: 'office', who: ['sol', 'mars'] },
+  { id: 'f-body-signs', kind: 'clue', text: 'Voss’s face and throat are swollen and blotched with hives, as if her body fought something it couldn’t win. She is clutching a fired medpen. No wound, no struggle, no mess.' },
+  { id: 'f-anaphylaxis', kind: 'clue', text: 'Dr Ferreira: Director Voss died of anaphylaxis — a massive allergic reaction — at about 21:45–21:55. With a working medpen she would have lived.', time: { start: 1305, end: 1315 }, place: 'office', who: ['voss'] },
+  { id: 'f-allergy', kind: 'clue', text: 'Voss had a severe allergy to starbloom pollen. She never set foot in the Garden Dome and kept her prescribed medpen in a cradle on her desk.' },
+  { id: 'f-pen-saline', kind: 'clue', text: 'The medpen in Voss’s hand fired properly — but it held only saline. It is a **trainer pen**, a harmless dummy used for first-aid demonstrations. It could never have saved her.' },
+  { id: 'f-pen-not-station', kind: 'clue', text: 'Dr Ferreira: every station medpen is blue with an **MP-** serial. The dud is grey with a **TR-** serial — it never came from the infirmary.', about: ['sol'] },
+  { id: 'f-ritual', kind: 'clue', text: 'Every Aurora Hour, Voss brews a pot of Emberleaf in her tea nook at **21:30**, lets it steep exactly fifteen minutes, and drinks it at **21:45** while watching the aurora. The whole station knows.' },
+  { id: 'f-tea-pollen', kind: 'clue', text: 'The golden glitter in Voss’s teapot and cup is **starbloom pollen** — a lot of it. The allergen was in her tea.' },
+  { id: 'f-voss-rehearsal', kind: 'clue', text: 'PIP: Voss rehearsed her speech on the Tea House stage from 20:50 until 21:28, then went back to her office “with a very determined face”.', time: { start: 1250, end: 1288 }, place: 'teahouse', who: ['voss'] },
+  { id: 'f-pip-blind', kind: 'clue', text: 'PIP has no sensors inside the Director’s office — her own order, “so I can hum in peace”. PIP only knows what the door log tells it.' },
+  { id: 'f-cameras-off', kind: 'clue', text: 'The Ring Corridor cameras were switched off from 21:00 to 22:00 for “festival maintenance”, on Security Chief Quintero’s order.', time: { start: 1260, end: 1320 }, about: ['mars'] },
+  { id: 'f-sale-belief', kind: 'story', text: 'Everyone aboard believes Voss was about to sell Halcyon Ring to Corvane Mining: the signing ceremony was set for 23:00, right after her speech.' },
+  { id: 'f-theo-deck', kind: 'claim', text: 'Theo Lindqvist: “I was on the Observation Deck for the whole aurora, from nine until the speech. I even took a selfie at 21:50 — look, there’s the timestamp.”', time: { start: 1260, end: 1340 }, place: 'deck', who: ['theo'], about: ['theo'], false: true },
+  { id: 'f-theo-sign', kind: 'claim', text: 'Theo Lindqvist: “Why on earth would I hurt her? She was about to *sign*. Tonight was going to be the best night of my career.”', about: ['theo'], false: true },
+  { id: 'f-theo-commission', kind: 'clue', text: 'Theo admits the Halcyon deal is his first big acquisition: his commission, his promotion and his whole future at Corvane ride on it.', about: ['theo'] },
+  { id: 'f-suit-smell', kind: 'clue', text: 'Kit: Theo’s grey suit is fresh out of a corporate fabricator and smells exactly like **new carpet**.', about: ['theo'] },
+  { id: 'f-ines-fury', kind: 'clue', text: 'Ines Morrow was loudly, publicly furious about the sale. She told half the station she would chain herself to the ferns before Corvane touched her garden.', about: ['ines'] },
+  { id: 'f-ines-claim', kind: 'claim', text: 'Ines Morrow: “I was in my dome all evening. The tour at half past eight, then that vlogger’s pollination stream. I never left.”', time: { start: 1230, end: 1330 }, place: 'garden', who: ['ines'], about: ['ines'] },
+  { id: 'f-starbloom', kind: 'clue', text: 'Ines: starbloom pollen glows **gold under UV light** and clings to fabric for days. A single ripe pod holds enough to kill someone with Voss’s allergy.' },
+  { id: 'f-sol-where', kind: 'claim', text: 'Dr Sol Ferreira: “I was in the infirmary from 21:20 on. I had a patient from 21:35 to nearly 22:00 — who, I can’t say. Confidentiality.”', time: { start: 1280, end: 1330 }, place: 'infirmary', who: ['sol'], about: ['sol'] },
+  { id: 'f-sol-pens', kind: 'claim', text: 'Dr Sol Ferreira: “Missing medpens? None! Every one present and correct. Absolutely. Why do you ask?”', about: ['sol'], false: true },
+  { id: 'f-kit-claim', kind: 'claim', text: 'Kit Albrecht: “Me? In the engineering bay all night. I never went anywhere near the Director’s office.”', time: { start: 1260, end: 1320 }, place: 'engineering', who: ['kit'], about: ['kit'], false: true },
+  { id: 'f-kit-budget', kind: 'clue', text: 'Kit and Voss argued loudly in the Tea House yesterday: she halved Engineering’s spare-parts budget.', about: ['kit'] },
+  { id: 'f-mars-rounds', kind: 'claim', text: 'Mars Quintero: “I was doing rounds on the far side of the ring from nine till ten. Alone. Quiet night.”', time: { start: 1260, end: 1320 }, place: 'far-side', who: ['mars'], about: ['mars'], false: true },
+  { id: 'f-juno-where', kind: 'claim', text: 'Juno Adeyemi: “I filmed the start of the aurora on the deck, then from half past nine I was live from the Garden Dome with Ines!”', time: { start: 1290, end: 1325 }, place: 'garden', who: ['juno'], about: ['juno'] },
+  { id: 'f-juno-friends', kind: 'claim', text: 'Juno Adeyemi: “The Director and me? Besties. Total besties. She loved my channel.”', about: ['juno'], false: true },
+
+  /* ---------- Chapter 2 ---------- */
+  { id: 'f-two-passes', kind: 'clue', text: 'PIP: only two VISITOR passes are active aboard — Theo Lindqvist’s and Juno Adeyemi’s. Everyone else uses a crew card, which the door log records by name.', about: ['theo', 'juno'] },
+  { id: 'f-gt-offset', kind: 'clue', text: 'Garden Time runs **40 minutes ahead** of Station Time. Any device that joins GARDEN-NET switches to Garden Time and keeps it until someone re-syncs it by hand.' },
+  { id: 'f-year', kind: 'clue', text: 'PIP: Director Voss took command of Halcyon Ring in **2287**. She always called it “the year I came home”.' },
+  { id: 'f-full-serial', kind: 'clue', text: 'Barrel and cap together give the dud medpen’s full serial: **TR-0912**.' },
+  { id: 'f-uv-teapot', kind: 'clue', text: 'Under the UV lamp the inside of the teapot and the cup blaze gold: the pollen went into the brewed tea.' },
+  { id: 'f-tin-clean', kind: 'clue', text: 'Under the UV lamp the Emberleaf tin stays dark — not a speck of pollen. The leaves were clean; the pollen was added to the pot after Voss brewed it at 21:30.' },
+  { id: 'f-theo-gardennet', kind: 'clue', text: 'Theo admits that during the garden tour Ines had him join **GARDEN-NET** on his tablet, so the plant labels would pop up on his screen.', time: { start: 1235 }, place: 'garden', who: ['theo'], about: ['theo'] },
+  { id: 'f-theo-no-touch', kind: 'claim', text: 'Theo Lindqvist: “Touch her precious flowers? I didn’t lay a finger on them. She watched me like a hawk.”', about: ['theo'], false: true },
+  { id: 'f-theo-kit-claim', kind: 'claim', text: 'Theo Lindqvist: “That pen is from my first-aid kit? Then someone *took* it. My cabin doesn’t even lock — nobody’s does on this station.”', about: ['theo'] },
+  { id: 'f-ines-saw-theo', kind: 'clue', text: 'Ines: on the 20:30 tour Theo leaned right over the starbloom bed after she told him not to — and afterwards one ripe pod was gone.', time: { start: 1240 }, place: 'garden', who: ['theo', 'ines'], about: ['theo', 'ines'] },
+  { id: 'f-pod-missing', kind: 'clue', text: 'Converted to Station Time, the starbloom inventory shows the twelfth pod vanished between 20:20 and 20:55 ST — exactly during Theo’s tour.', about: ['theo'] },
+  { id: 'f-garden-door', kind: 'clue', text: 'Converted to Station Time, the dome’s door log shows Juno arriving at 21:25 and nobody leaving until Ines and Juno came out together at 22:10.', time: { start: 1285, end: 1330 }, place: 'garden', who: ['ines', 'juno'], about: ['ines', 'juno'] },
+  { id: 'f-stream-alibi', kind: 'clue', text: 'Juno’s livestream shows her and Ines on camera, in the dome, from 21:30 to 22:05 ST without a break.', time: { start: 1290, end: 1325 }, place: 'garden', who: ['juno', 'ines'], about: ['juno', 'ines'] },
+  { id: 'f-juno-saw-theo', kind: 'clue', text: 'Juno: Theo was on the deck at the very start of the aurora, “when it was all purple”, taking selfies. At about 21:15 he hurried off to the lift towards the cabins. She didn’t see him again until the sky was gold.', time: { start: 1260, end: 1275 }, place: 'deck', who: ['juno', 'theo'], about: ['theo', 'juno'] },
+  { id: 'f-juno-deport', kind: 'clue', text: 'Juno admits Voss was about to deport her for flying her drone in the dome. “But I’d have just made a video about it! Deportation content does *numbers*.”', about: ['juno'] },
+  { id: 'f-sol-kit', kind: 'clue', text: 'Dr Ferreira: his patient was Kit Albrecht, with a burnt hand. Kit was in the infirmary chair from 21:35 to 21:58.', time: { start: 1295, end: 1318 }, place: 'infirmary', who: ['sol', 'kit'], about: ['sol', 'kit'] },
+  { id: 'f-kit-sol', kind: 'clue', text: 'Kit: “Sol patched me up from 21:35 till about two minutes to ten. He never left my side — he lectured me the entire time.”', time: { start: 1295, end: 1318 }, place: 'infirmary', who: ['kit', 'sol'], about: ['kit', 'sol'] },
+  { id: 'f-kit-vent', kind: 'clue', text: 'Kit confesses: from 21:15 to 21:30 he was secretly fixing rattling vent C-7, right outside the Director’s office — unauthorised, after the budget cuts. He burnt his hand and went to the infirmary.', time: { start: 1275, end: 1290 }, place: 'corridor', who: ['kit'], about: ['kit'] },
+  { id: 'f-mars-kitten', kind: 'clue', text: 'Mars confesses: she switched the cameras off so nobody would see her smuggle a kitten aboard. She was in the docking bay from 21:32 to 21:58, collecting Bolt from a supply drone.', time: { start: 1292, end: 1318 }, place: 'docking', who: ['mars'], about: ['mars'] },
+  { id: 'f-sol-cards', kind: 'clue', text: 'Sol’s “missing” medpen is MP-2209, a blue station pen he lost to Mars at Thursday cards. Mars still has it, sealed. It has nothing to do with the grey dud.', about: ['sol', 'mars'] },
+  { id: 'f-dustin-suit', kind: 'clue', text: 'DUSTIN logged someone in a **grey suit** that smelled of new carpet heading to the Director’s office at 21:38, and hurrying away at 21:45.', time: { start: 1298 }, place: 'corridor', who: ['theo'], about: ['theo'] },
+  { id: 'f-speech-cancel', kind: 'clue', text: 'Voss’s draft speech: after reading Corvane’s survey of Lumen, she was going to announce at 22:30 that **the sale to Corvane is cancelled**.' },
+  { id: 'f-pen-theo', kind: 'clue', text: 'The registry: trainer pen **TR-0912** belongs to Corvane first-aid kit CK-77, brought aboard by **Theo Lindqvist**. Voss’s real pen, MP-4471, has not been recovered.', about: ['theo'] },
+
+  /* ---------- Chapter 3 ---------- */
+  { id: 'f-photo-violet', kind: 'clue', text: 'The sky in Theo’s selfie is **violet**. The programme says the aurora is violet only from 21:00 to 21:20 — at 21:50 it was green. The photo was not taken at 21:50 Station Time.', about: ['theo'] },
+  { id: 'f-photo-gardentime', kind: 'clue', text: 'Theo’s tablet was on Garden Time: its clock source is GARDEN-NET. 21:50 GT minus 40 minutes = **21:10 Station Time**. The selfie was taken half an hour before Voss let her visitor in.', time: { start: 1270 }, place: 'deck', who: ['theo'], about: ['theo'] },
+  { id: 'f-pocket-pollen', kind: 'clue', text: 'Under the UV lamp, the right-hand pocket of Theo’s grey jacket blazes gold with starbloom pollen.', about: ['theo'] },
+  { id: 'f-kit-match', kind: 'clue', text: 'The empty slot in Theo’s Corvane first-aid kit is labelled **TR-0912** — the dud pen found in Voss’s hand.', about: ['theo'] },
+  { id: 'f-real-pen', kind: 'clue', text: 'At 21:47, two minutes after Voss drank her tea, someone fed her real medpen **MP-4471** into the recycler in **Cabin 9** — Theo’s cabin.', time: { start: 1307 }, place: 'quarters', who: ['theo'], about: ['theo'] },
+  { id: 'f-theo-knew', kind: 'clue', text: 'Theo admits his boss warned him at 19:52 that Voss had the Lumen survey and would kill the deal — and that if the deal died, so did his career.', about: ['theo'] },
+  { id: 'f-theo-confronted', kind: 'clue', text: 'Faced with the violet sky and the Garden Time clock, Theo’s alibi falls apart: he took his selfie at 21:10 and left the deck at 21:15.', about: ['theo'] },
+];
+
+export const contradictions: Contradiction[] = [
+  {
+    id: 'k-theo-deck',
+    claim: 'f-theo-deck',
+    disprovedBy: { any: ['f-photo-violet', 'f-photo-gardentime', 'f-juno-saw-theo', 'dustin-log', 'f-real-pen'] },
+    text: 'Theo was *not* on the deck all aurora. His selfie shows a violet sky (21:00–21:20 only) on a Garden-Time clock (21:50 GT = 21:10 ST); Juno saw him leave at 21:15; DUSTIN saw his grey suit at the office door at 21:38; and his own recycler swallowed Voss’s pen at 21:47.',
+    grants: ['f-theo-confronted'],
+  },
+  {
+    id: 'k-theo-touch',
+    claim: 'f-theo-no-touch',
+    disprovedBy: { any: ['f-ines-saw-theo', 'f-pocket-pollen', 'f-pod-missing'] },
+    text: 'Theo did more than look at the starbloom: Ines caught him at the bed, a ripe pod vanished during his tour, and his jacket pocket glows gold under UV.',
+    grants: ['f-pocket-pollen'],
+  },
+  {
+    id: 'k-theo-sign',
+    claim: 'f-theo-sign',
+    disprovedBy: { any: ['f-speech-cancel', 'boss-messages'] },
+    text: 'Voss was not about to sign — she was about to cancel. And Theo knew it: his boss told him so at 19:52.',
+    grants: ['f-theo-knew'],
+  },
+  {
+    id: 'k-kit',
+    claim: 'f-kit-claim',
+    disprovedBy: { any: ['vent-tag', 'dustin-log', 'infirmary-log'] },
+    text: 'Kit was right outside the Director’s office from 21:15 to 21:30, fixing vent C-7 without permission — his work tag, DUSTIN’s log and his burnt hand all say so.',
+    grants: ['f-kit-vent'],
+  },
+  {
+    id: 'k-mars',
+    claim: 'f-mars-rounds',
+    disprovedBy: { any: ['docking-log', 'drone-manifest'] },
+    text: 'Mars wasn’t doing rounds: her badge and her thumbprint put her in Docking Bay 2 from 21:32 to 21:58, collecting a very small, very loud parcel.',
+    grants: ['f-mars-kitten'],
+  },
+  {
+    id: 'k-sol',
+    claim: 'f-sol-pens',
+    disprovedBy: { any: ['supply-log'] },
+    text: 'One of Sol’s medpens *is* missing — lost at cards to Mars, still sealed, and blue, not grey.',
+    grants: ['f-sol-cards'],
+  },
+  {
+    id: 'k-juno',
+    claim: 'f-juno-friends',
+    disprovedBy: { any: ['deport-notice'] },
+    text: 'Juno and Voss were not besties: Voss had signed a final warning threatening to send her home on the next shuttle.',
+    grants: ['f-juno-deport'],
+  },
+];
