@@ -45,7 +45,7 @@ export interface Evidence {
   document?: DocumentSpec;
   /** If set, the item is locked until this puzzle is solved; `revealed` is shown afterwards. */
   puzzle?: string;
-  revealed?: { description: string; document?: DocumentSpec };
+  revealed?: { description: string; document?: DocumentSpec; /** Replaces `short` once unlocked. */ short?: string };
   /** Optional evidence is never needed for the solution (bonus points). */
   optional?: boolean;
   /** Evidence that is purely a skill-check reward. Must never be required by anything. */

@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import {
-  accusationOpen, checkpointKey, doCheckpoint, hasFn, leadIndex, objectiveStatus,
+  abilityReady, accusationOpen, checkpointKey, doCheckpoint, hasFn, leadIndex, objectiveStatus,
 } from '../engine/engine';
 import { t } from '../i18n';
 import { Modal, Rich, TabIcons, useGame } from './common';
@@ -36,6 +36,7 @@ export function Hub() {
   const ch = def.chapters[state.chapter - 1];
   const status = objectiveStatus(ch, state);
   const nextObjective = status.find((x) => !x.done);
+  const powersReady = ([0, 1] as const).filter((p) => abilityReady(state, p)).length;
   const [objOpen, setObjOpen] = useState(() =>
     typeof window === 'undefined' || !window.matchMedia ? true : window.matchMedia('(min-width: 700px)').matches,
   );
@@ -80,6 +81,11 @@ export function Hub() {
           <span>{t('chapter', { n: state.chapter })}: {ch.title}</span>
         </div>
         <span className="lead-chip" title={t('leadTip')}>🔎 {t('leads', { name: state.players[leadIndex(state)] })}</span>
+        {def.partyClasses && powersReady > 0 && (
+          <button className="lead-chip powers-chip" data-testid="powers" onClick={() => nav.go('help')} aria-label={t('powersReady', { n: String(powersReady) })} title={t('powersReady', { n: String(powersReady) })}>
+            ✨ {powersReady}
+          </button>
+        )}
         <button className="btn ghost icon-btn" aria-label={t('settings')} onClick={openSettings}>{TabIcons.gear}</button>
         <button className="btn ghost icon-btn" aria-label={t('saveQuit')} data-testid="exit" onClick={exit}>{TabIcons.home}</button>
       </header>

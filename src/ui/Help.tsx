@@ -89,7 +89,7 @@ function Abilities({ nav }: { nav: HubNav }) {
           const keys = (r.c.grants ?? []).filter((k) => !s.keys.includes(k));
           return { ...spendAbility(s, pi), noticed: [...s.noticed, r.c.id], keys: [...s.keys, ...keys] };
         });
-        setResult(<div><strong>{t('lieFound')}</strong><p className="muted">“{claim.text}”</p><Rich text={r.c.text} /></div>);
+        setResult(<div><strong>{t('lieFound')}</strong><p className="muted"><Rich text={claim.text} className="inline-rich" /></p><Rich text={r.c.text} /></div>);
       } else {
         update((s) => spendAbility(s, pi));
         setResult(<Rich text={t('partialLie', { claim: claim.text })} />);

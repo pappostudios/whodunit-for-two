@@ -85,7 +85,7 @@ export const evidence: Evidence[] = [
     document: {
       style: 'letter',
       body:
-        'Ashgrove —\n\nThree months I have guarded your wagons and your **wretched** potions. Three months you have docked my pay for "breakages". If my wages are short **one more time**, you will learn what a Vale soldier does with a cheat.\n\nPay me.',
+        'Ashgrove —\n\nThree months I have guarded your wagons and your **wretched** potions. Three months you have docked my pay for “breakages”. If my wages are short **one more time**, you will learn what a Vale soldier does with a cheat.\n\nPay me.',
       signature: '— R. Vane',
     },
   },
@@ -122,6 +122,7 @@ export const evidence: Evidence[] = [
       'A squat iron strongbox under Corvin’s bed, too heavy to shake. Its lid has **four dials**, each turning through the runes for 0 to 9.',
     puzzle: 'p-strongbox',
     revealed: {
+      short: 'Open. Corvin’s secrets, at last.',
       description: 'The strongbox stands open. Inside: a few purses of coin, a bundle of letters, and a slim black ledger with an odd-looking title line.',
     },
   },
@@ -135,12 +136,13 @@ export const evidence: Evidence[] = [
       'A slim black ledger. Every entry is gibberish — letters scrambled into nonsense. The title line on the first page reads:\n\n**GHEWV GXH DW WKH WKDZ**',
     puzzle: 'p-ledger',
     revealed: {
+      short: 'Decoded: a blackmailer’s accounts.',
       description: 'Decoded, the ledger is exactly what it looks like: a list of everyone Corvin was squeezing, and why.',
       document: {
         style: 'ledger',
         title: 'DEBTS DUE AT THE THAW',
         body:
-          'S.M. — her little secret wedding. The Guild would adore to hear of it. 10 cr.\nF.P. — the same wedding. Bards pay in songs; this one pays in silver. 10 cr.\nY.V. — author of "The Grumpy Duke". 50 cr., or His Grace learns her name.\nD.I. — waters the festival ale. 5 cr. and cordial free forever.\nR.V. — deserted the Duke’s guard at Fallow Ford. Docked from his wages.\nB.T. — gambled away the temple **BELL FUND** at Saltmere dice. 30 cr. a month. Says he cannot pay. Then he may explain it to the Abbess at the Thaw.',
+          'S.M. — her little secret wedding. The Guild would adore to hear of it. 10 cr.\nF.P. — the same wedding. Bards pay in songs; this one pays in silver. 10 cr.\nY.V. — author of “The Grumpy Duke”. 50 cr., or His Grace learns her name.\nD.I. — waters the festival ale. 5 cr. and cordial free forever.\nR.V. — deserted the Duke’s guard at Fallow Ford. Docked from his wages.\nB.T. — gambled away the temple **BELL FUND** at Saltmere dice. 30 cr. a month. Says he cannot pay. Then he may explain it to the Abbess at the Thaw.',
       },
     },
   },
@@ -211,7 +213,7 @@ export const evidence: Evidence[] = [
       style: 'newspaper',
       title: 'THE GRUMPY DUKE — issue the twelfth',
       body:
-        'His Grace was seen this week frowning at a sunrise for being "too cheerful". The sunrise has been fined. *(violet ink: "fined" → "exiled". funnier.)*',
+        'His Grace was seen this week frowning at a sunrise for being “too cheerful”. The sunrise has been fined. *(violet ink: “fined” → “exiled”. funnier.)*',
     },
   },
   {
@@ -302,7 +304,7 @@ export const evidence: Evidence[] = [
     name: 'Lucky dice',
     icon: 'card',
     short: 'Bonus: loaded? Definitely loaded.',
-    description: 'A pair of bone dice found under a stall in the stable. Roll them three times: three sixes. Someone at Saltmere was cheating somebody.',
+    description: 'A pair of bone dice found under a stall in the stable. Roll them three times: three sixes. Somebody at Saltmere was cheating somebody else.',
     bonus: true,
   },
 ];

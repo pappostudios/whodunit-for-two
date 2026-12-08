@@ -4,6 +4,7 @@ import {
   abilityReady, doCombine, doPuzzle, hasFn, puzzleOpen, suspectVisible, spendAbility,
 } from '../engine/engine';
 import type { DocumentSpec, Evidence } from '../engine/types';
+import { evalReq } from '../engine/req';
 import { t } from '../i18n';
 import { Modal, Rich, useGame } from './common';
 import type { HubNav } from './Hub';
@@ -73,12 +74,12 @@ export function EvidenceTab({ nav }: { nav: HubNav }) {
               {!markers || state.seen.includes(e.id) ? (e.bonus ? <span className="badge soft">★</span> : null) : null}
               <Icon name={e.icon} />
               <span className="name">{e.name}{locked ? ' 🔒' : ''}</span>
-              <span className="short">{e.short}</span>
+              <span className="short">{!locked && e.revealed?.short ? e.revealed.short : e.short}</span>
             </button>
           );
         })}
       </div>
-      {open && has(open) && <EvidenceDetail id={open} onClose={() => setOpen(null)} nav={nav} />}
+      {open && has(open) && <EvidenceDetail key={open} id={open} onClose={() => setOpen(null)} nav={nav} />}
     </>
   );
 }
@@ -103,6 +104,11 @@ function EvidenceDetail({ id, onClose, nav }: { id: string; onClose: () => void;
   const doc = showRevealed ? e.revealed!.document ?? e.document : e.document;
   const rogueIdx = state.classes?.indexOf('rogue') ?? -1;
   const others = state.keys.filter((k) => k !== id && idx.evidence.has(k)).map((k) => idx.evidence.get(k)!);
+  // Cozy/Classic nudge: this item links with something already in the bag.
+  const linkable = state.hintLevel !== 'brainy' && def.combos.some((c) => {
+    const other = c.a === id ? c.b : c.b === id ? c.a : null;
+    return !!other && has(other) && evalReq(c.requires, has) && !state.done.includes(`combo:${c.id}`);
+  });
 
   const tryCode = (byAbility = false) => {
     if (!puzzle) return;
@@ -118,7 +124,7 @@ function EvidenceDetail({ id, onClose, nav }: { id: string; onClose: () => void;
       <div className="ev-detail-head">
         <Icon name={e.icon} size={72} />
         <div>
-          <p style={{ margin: 0 }}><em>{e.short}</em></p>
+          <p style={{ margin: 0 }}><em>{showRevealed && e.revealed?.short ? e.revealed.short : e.short}</em></p>
           {e.optional && <span className="badge soft">{t('optionalItem')}</span>}
         </div>
       </div>
@@ -163,12 +169,13 @@ function EvidenceDetail({ id, onClose, nav }: { id: string; onClose: () => void;
             </div>
           )}
           {combo && (
-            <div className="panel flat verdict good" role="alert" style={{ marginTop: '0.6rem' }}>
+            <div className={`panel flat verdict${combo.keys.length ? ' good' : ''}`} role="alert" style={{ marginTop: '0.6rem' }}>
               <h3>{combo.title}</h3>
               <Rich text={combo.text} />
               <GainList keys={combo.keys} />
             </div>
           )}
+          {linkable && <p className="muted small-text" data-testid="link-hint">🔗 {t('linkHint')}</p>}
           <div className="row" style={{ marginTop: '1rem' }}>
             <button className="btn" onClick={() => { setMode('combine'); setCombo(null); }} disabled={!others.length} data-testid="combine">
               ⚭ {t('combineWith')}

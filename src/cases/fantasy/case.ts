@@ -20,7 +20,7 @@ const lanternNight: CaseDef = {
   intro: [
     'Snow is falling on Briarwick for the first time this winter, which means one thing: **Lantern Night**. At midnight every guest of the *Lantern & Lark* climbs to the inn’s roof to send a paper lantern up into the dark with a wish inside it, while the whole village sends up its own from the snowy yard below.\n\n{p1} and {p2} arrived this afternoon, mud to the knees from the mountain road, hoping for a hot bath, a warm bed, and possibly some light hand-holding under the lanterns.',
     'The feast was magnificent. The lanterns were beautiful: {p1} and {p2}, still muddy, sent theirs up from the yard with the villagers. {p1} wrote something in theirs that {p2} wasn’t allowed to read. {p2} wrote something in theirs that made {p1} go pink.\n\nThen, just before one in the morning, the inn’s bell began to ring — and did not stop.',
-    'Master **Corvin Ashgrove**, alchemist, is dead in his room: slumped in his armchair with a soldier’s dagger in his chest.\n\nThe road is snowed in. Nobody has left Briarwick. And at dawn the Duke’s inquisitor will ride in — a man famous for solving every case before breakfast, usually by hanging whoever looks guiltiest.',
+    'Master **Corvin Ashgrove**, alchemist, is dead in his room: slumped in his armchair with a soldier’s dagger in his chest.\n\nThe road is snowed in. Nobody has left Briarwick. And at dawn the Duke’s inquisitor will ride in — a man famous for solving every case before breakfast, usually by arresting whoever looks guiltiest.',
     '“You’re adventurers,” says **Reeve Odalys Fenn**, the town’s weary magistrate, pressing a lantern into your hands. “The real kind, I hope, not the kind who just hit things. Find me the truth before sunrise. Free cordial for life.”\n\n{p1} looks at {p2}. {p2} looks at {p1}. It was supposed to be a romantic getaway.\n\nIt still can be.',
   ],
   startKeys: [],
@@ -70,7 +70,7 @@ const lanternNight: CaseDef = {
       objectives: [
         { id: 'o2-box', label: 'Open Corvin’s strongbox', requires: 'ledger', hints: ['The strongbox has four rune dials — a year, perhaps? Who might know how Corvin chose his codes?', 'Corvin set every lock to the year his wife died. Look at the locket from his body.', 'The locket says Lirael, 1179–1203. The code is 1203.'] },
         { id: 'o2-ledger', label: 'Decode the black ledger', requires: 'ledger-decoded', hints: ['Corvin left a note about his ciphers in one of his books, and Sela knows his method.', '“Step back by my moons”: his signet ring has three moons. Move every letter three places back in the alphabet: G→D, H→E, E→B.', 'GHEWV GXH DW WKH WKDZ reads DEBTS DUE AT THE THAW.'] },
-        { id: 'o2-roof', label: 'Find out who was on the roof, and when', requires: { any: ['lantern-roll', 'f-headcount'] }, hints: ['Somebody kept a record of the lanterns. Somebody else kept count of heads.', 'Search the brazier on the roof, or ask Dagny who climbed to the roof.', 'The lantern roll is by the brazier on the Festival Roof; Dagny’s “Who climbed to the roof?” gives her headcount.'] },
+        { id: 'o2-roof', label: 'Find out who was on the roof, and when', requires: { any: ['lantern-roll', 'f-headcount'] }, hints: ['Somebody kept a record of the lanterns. Somebody else kept count of heads.', 'Search the brazier on the roof, or ask Dagny who climbed to the roof.', 'The lantern roll is by the brazier on the Festival Roof; Asking Dagny “Who climbed to the roof, and when?” gets you her headcount.'] },
         { id: 'o2-lovers', label: 'Discover where Sela and Fenwick really went after midnight', requires: { any: ['f-lovers', 'f-poem-fenwick'] }, hints: ['Two beds weren’t slept in. Where would two people go to be alone on a festival night?', 'Look at the snowy yard and the stable. Then show what you find to the people concerned.', 'Find the poem in the hayloft (or the footprints) and present it to Sela or Fenwick.'] },
       ],
       checkpoint: {
@@ -83,7 +83,7 @@ const lanternNight: CaseDef = {
         ],
         correct: 'away',
         wrong: {
-          refill: '“He tasted it after she poured,” the Reeve reminds you, “and toasted it at midnight, hale as a horse. The Compendium says that stuff kills inside a quarter hour.”',
+          refill: '“He tasted it after she poured,” the Reeve reminds you, “and toasted it at midnight, healthy as a horse. The Compendium says that stuff kills inside a quarter hour.”',
           room: '“Then somebody would have been seen going in, and nobody was,” the Reeve says. “When was the Rookery empty?”',
           late: '“Ysolde heard him fall at twenty-five past twelve,” the Reeve says. “A dead man doesn’t drink at ten to one. Someone visited *after* — but not to poison.”',
           default: 'Line up the refill, the toast, the thump through the wall and when Corvin’s room stood empty.',
@@ -106,7 +106,7 @@ const lanternNight: CaseDef = {
       objectives: [
         { id: 'o3-lantern', label: 'Find the lantern that never flew', requires: 'unlit-lantern', hints: ['Seven lanterns flew; one did not. Where could someone hide a lantern in a hurry?', 'Somewhere upstairs, near the Rookery, there is a place full of folded things.', 'Search behind the sheets in the linen closet (Upstairs Corridor).'] },
         { id: 'o3-missing', label: 'Pin down who was missing from the roof before midnight', requires: { any: ['f-reeve-privy', 'f-roll-unticked', 'f-roof-exposed'] }, hints: ['The Reeve said something was nagging her about a noise before the lanterns.', 'Ask the Reeve about anything odd before midnight — or combine the lantern roll with the lantern you found.', 'Combine the lantern roll with the crushed green lantern, or ask the Reeve “Did anything odd happen before midnight?”'] },
-        { id: 'o3-confront', label: 'Confront the guest whose story doesn’t fit the lantern roll', requires: 'f-roof-exposed', hints: ['Someone told you they were on the roof from the start and lit their lantern.', 'Present the lantern that never flew to the person whose name is painted on it.', 'Show the crushed green lantern to Brother Tamsin.'] },
+        { id: 'o3-confront', label: 'Test every roof story against the lantern roll', requires: 'f-roof-exposed', hints: ['Someone told you they were on the roof from the start and lit their lantern.', 'Present the lantern that never flew to the person whose name is painted on it.', 'Show the crushed green lantern to Brother Tamsin.'] },
       ],
       talk: [
         'Before you accuse: each of you tell the story of the night out loud, start to finish, in under a minute. Where do your stories differ?',
@@ -125,7 +125,7 @@ const lanternNight: CaseDef = {
     { id: 'c-poem', a: 'poem', b: 'songbook', title: 'Loopy S’s', text: 'Same ink, same extravagant looping S’s, same weakness for rhyming “swoon” with “moon”. The hayloft poem is Fenwick’s — written to Sela.', grants: ['f-poem-fenwick'] },
     { id: 'c-tonic', a: 'tonic', b: 'compendium', title: 'Wrong colour, wrong smell', text: 'The Compendium is clear: poppy-and-lavender is rose-pink, smells of flowers, and leaves no sediment. Lady Ysolde’s tonic is not what’s in Corvin’s decanter.', grants: ['f-tonic-pink'] },
     { id: 'c-roll', a: 'lantern-roll', b: 'unlit-lantern', title: 'Seven up, one down', text: 'Seven ticks on the roll. One name never ticked: **Br. Tamsin Hollowell**. And here is his lantern, never lit, crushed in a closet opposite the Rookery door.', grants: ['f-roll-unticked'] },
-    { id: 'c-letters', a: 'burned-letter', b: 'abbess-letter', title: 'The same worry', text: 'The bell fund. The Abbess. The Thaw. Both letters circle the same fear — and both are written by someone who owes the bell fund and dreads the Abbess.', grants: ['f-letter-match'] },
+    { id: 'c-letters', a: 'burned-letter', b: 'abbess-letter', title: 'The same worry', text: 'The bell fund. The Abbess. The Thaw. Both letters circle the same fear — and both were written by someone who owes the bell fund money and dreads the Abbess’s visit.', grants: ['f-letter-match'] },
   ],
   puzzles: [
     {
@@ -208,7 +208,7 @@ const lanternNight: CaseDef = {
       { text: 'Why? Three years ago Tamsin lost the temple’s bell fund at dice. Corvin found out and bled him every month. With the Abbess coming at the Thaw and nothing left to pay, the kindest man in the vale did the cruellest thing he could imagine.', clues: ['ledger-decoded', 'abbess-letter', 'f-letter-match', 'f-tamsin-gambling'] },
     ],
     closing:
-      'The inquisitor arrives at dawn, finds the case closed, and is visibly disappointed not to hang anyone before breakfast. Captain Vane buys you both a drink. Sela and Fenwick, no longer secret, ask the Reeve to marry them properly — in public, with lanterns.\n\nThat night, {p1} and {p2} climb to the roof and light one more lantern between them. What you write inside it is nobody’s business but yours.',
+      'The inquisitor arrives at dawn, finds the case closed, and is visibly disappointed not to arrest anyone before breakfast. Captain Vane buys you both a drink. Sela and Fenwick, no longer secret, ask the Reeve to marry them properly — in public, with lanterns.\n\nThat night, {p1} and {p2} climb to the roof and light one more lantern between them. What you write inside it is nobody’s business but yours.',
   },
   logic: {
     tamsin: {

@@ -152,6 +152,7 @@ export const evidence: Evidence[] = [
       'The Director’s desk terminal. With Marshal Rhee’s authority PIP has woken it up, but it still wants a passcode. Under the prompt, in Voss’s own words, is her passcode hint:\n\n*What I drink, then the year I came home.*',
     puzzle: 'p-terminal',
     revealed: {
+      short: 'Unlocked. Her files are open.',
       description: 'The terminal unlocks. Most of it is spreadsheets about air filters. But the file at the top of the stack, last saved at 20:47 tonight, is her speech.',
       document: {
         style: 'letter',
@@ -267,6 +268,7 @@ export const evidence: Evidence[] = [
       'The infirmary’s registry terminal. Every medical device aboard, and every device brought aboard, is registered here by serial number. The prompt blinks patiently:\n\n**ENTER FULL DEVICE SERIAL (two letters, four digits)**',
     puzzle: 'p-medpen',
     revealed: {
+      short: 'Search done. The result is on file.',
       description: 'The registry coughs up its answer — and then, helpfully, cross-references the Director’s own pen.',
       document: {
         style: 'terminal',

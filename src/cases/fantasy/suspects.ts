@@ -7,7 +7,7 @@ export const suspects: Suspect[] = [
     role: 'Town reeve (your client)',
     npc: true,
     tagline: 'Tired, honest, and out of time.',
-    bio: 'Briarwick’s magistrate, tax-collector, and occasional goat-catcher. She has asked you to find the truth before the Duke’s inquisitor rides in at dawn and hangs whoever looks most guilty.',
+    bio: 'Briarwick’s magistrate, tax-collector, and occasional goat-catcher. She has asked you to find the truth before the Duke’s inquisitor rides in at dawn and arrests whoever looks most guilty.',
     portrait: { skin: '#c68e62', hair: '#3b2a20', hairStyle: 'bob', outfit: '#3f5d4a', accent: '#d9b45a', hat: 'cap', expression: 'stern' },
     topics: [
       {
@@ -15,7 +15,7 @@ export const suspects: Suspect[] = [
         label: 'What happened tonight?',
         lines: [
           'The bell rang just before one. I came running from the gate with Captain Vane and found Brother Tamsin in the Rookery doorway, white as milk, pointing at the Captain’s dagger in Corvin’s chest.',
-          'The road’s snowed in. Nobody has left. At dawn the Duke’s inquisitor arrives, and he likes his cases *short*. He’ll see that dagger and hang Vane before breakfast.',
+          'The road’s snowed in. Nobody has left. At dawn the Duke’s inquisitor arrives, and he likes his cases *short*. He’ll see that dagger and clap Vane in irons before breakfast.',
           ['lead', 'And you don’t think Vane did it.'],
           'I think I don’t know. That’s why I’m paying two famous adventurers in free cordial to find out.',
         ],
@@ -26,7 +26,7 @@ export const suspects: Suspect[] = [
         label: 'Who else is staying at the inn?',
         lines: [
           'Dagny Ironwell runs the place. Sela Marrowind was Corvin’s apprentice. Fenwick Pell sings for his supper, loudly. Lady Ysolde Varrick is a noblewoman who pretends to be on her way somewhere. Captain Vane guarded Corvin’s wagons. And Brother Tamsin is our friar — he blesses the lanterns every year.',
-          'Every one of them had a grudge against Corvin. He was that sort of man: smiled at you, then sent you a bill for the smile.',
+          'Every one of them had a grudge against Corvin. He was that sort of man: he’d smile at you, then send you a bill for the smile.',
         ],
       },
       {
@@ -216,7 +216,7 @@ export const suspects: Suspect[] = [
     presents: [
       { evidence: 'decanter', lines: ['Give it here. [a drop of lye; the cordial turns slate-grey] Grey Widow’s-cap. A *lot* of it. Someone wanted to be very sure.'], grants: ['f-gwc-sela'] },
       { evidence: 'compendium', requires: 'f-blue-lips', lines: ['Blue-grey lips and a peaceful face? That’s Grey Widow’s-cap. Textbook. Literally, that textbook.'], grants: ['f-gwc-lips'] },
-      { evidence: 'indenture', lines: ['“Far too useful.” I could have run away to the coast. People do. I did not need to poison anybody to get out of a contract.'] },
+      { evidence: 'indenture', lines: ['“Far too useful.” I could have run away to the coast. People do. I did not need to do anything dramatic to get out of a contract.'] },
       {
         evidence: 'poem',
         lines: [
@@ -237,7 +237,7 @@ export const suspects: Suspect[] = [
       { evidence: 'locket', lines: ['Lirael. She was kind. He was different, before.'] },
       { evidence: 'ledger', requires: 'ledger-decoded', lines: ['“S.M. — her little secret wedding.” Ten crowns a month to keep the Guild from finding out. I’d have paid it forever. Fenwick is worth ten crowns.'] },
     ],
-    shrug: ['That is a thing. I am not sure why you are showing it to me.', 'Fascinating. Chemically inert. Next?'],
+    shrug: ['That is a thing. I am not sure why you are showing it to me.', 'Interesting. Not my department. Next?'],
     silver: [
       'Master Corvin locked everything with the same number. The year he lost her. Ask Dagny; she knew Lirael too.',
       'Ask the Reeve where she went at a quarter to twelve. She came back up the tower stair red-faced and frowning, muttering about ghosts.',
@@ -340,7 +340,7 @@ export const suspects: Suspect[] = [
         requires: 'chapter2',
         lines: [
           'I held the ladder with Dagny from the moment we climbed — twenty to twelve — until we came down at a quarter past. The apprentice never left the brazier, lighting everyone’s lanterns.',
-          'The friar wasn’t with us when we climbed. He turned up just as the lighting began, about five to twelve — no lantern, red as a beet, sweating. In the *snow*.',
+          'The friar wasn’t with us when we climbed. He turned up just as the lighting began, about five to twelve — no lantern, red as a beetroot, sweating. In the *snow*.',
         ],
         grants: ['f-ysolde-ladder', 'f-sela-brazier', 'f-tamsin-late'],
       },
@@ -416,7 +416,7 @@ export const suspects: Suspect[] = [
         label: 'Who climbed to the roof, and when?',
         requires: 'chapter2',
         lines: [
-          'I counted heads at the top of the tower stair at twenty to twelve — I always do, after the year the Miller fell asleep in the privy. Everyone was there. Except the friar.',
+          'I counted heads at the top of the tower stair at twenty to twelve — I always do, ever since the year the miller fell asleep in the privy. Everyone was there. Except the friar.',
           'He came up puffing at about five to twelve. Said he’d “been to the privy”. Then her ladyship and I held the ladder till a quarter past.',
           'Nobody slipped off during my handout before that, either — a lantern for every hand, and I watched every hand. Only the friar took his and said “privy”, at twenty-five to.',
           'And after the lanterns the friar and I were in the common room, right under the guest corridor. It creaks like a ship’s deck. Her ladyship’s door shut at twenty past and not one board creaked after it, until the friar went up at a quarter to one.',

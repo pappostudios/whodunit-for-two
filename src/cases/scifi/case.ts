@@ -9,17 +9,17 @@ const ALL = ['theo', 'ines', 'sol', 'kit', 'mars', 'juno'];
 
 const halcyonAurora: CaseDef = {
   ...meta,
-  authority: 'Marshal Ada Rhee',
+  authority: 'Marshal Imke Rhee',
   victim: {
     name: 'Director Calla Voss',
     description:
-      'Director of Halcyon Ring for twelve years: brisk, brilliant, secretly soft-hearted, and devoted to one pot of smoked tea every Aurora Hour. Found in her tea nook at 22:30, after she failed to appear for her festival speech. Someone has wrapped her in her favourite blanket, with the aurora outside her window. She wasn’t alone for long.',
+      'Director of Halcyon Ring for twelve years: brisk, brilliant, secretly soft-hearted, and devoted to one pot of smoked tea every Aurora Hour. Found in her tea nook at 22:30, after she failed to appear for her festival speech. PIP found her there, very still, with her favourite blanket over her knees and the aurora fading outside her window.',
   },
   intro: [
     'Halcyon Ring is the cosiest station in the outer system: forty people, eighty-one kettles, a garden under glass and a tea house with mismatched armchairs, all spinning gently around the striped gas giant **Teodora**.\n\n{p1} and {p2} came here for a quiet anniversary: thick socks, hot tea, and tonight’s **Aurora Hour**, when the station drifts through Teodora’s magnetic field and the whole sky lights up — violet, then green, then gold.',
     'You watched it from a blanket in the Tea House window. {p1} named one of the green ribbons after {p2}. {p2} pretended to be unimpressed and then named the gold one after {p1}.\n\nAt half past ten, everyone settled in for Director Voss’s Aurora Speech — the big one, the night she was going to sign the station over to Corvane Mining.\n\nShe never came.',
     'The station AI, **PIP**, found her in her private tea nook. Director **Calla Voss** is dead: a medpen in her hand, a cold cup of tea beside her, and no one in the room but her.\n\nThe Tea House goes very quiet. Somebody’s spoon clinks against a saucer and everybody jumps.',
-    'Then the big comm screen crackles to life. **Marshal Ada Rhee** — the outer system’s only law officer, two days away on a patrol cutter — squints at the two of you through the static.\n\n“You’re the pair from that cruise-liner business,” she says. “Good. You’re hired. Unofficially. Find out what happened to Calla before the shuttle comes and everyone scatters.”\n\n{p1} looks at {p2}. {p2} looks at {p1}. It was supposed to be a quiet anniversary.\n\nIt can still be a memorable one.',
+    'Then the big comm screen crackles to life. **Marshal Imke Rhee** — the outer system’s only law officer, two days away on a patrol cutter — squints at the two of you through the static.\n\n“You’re the pair from that cruise-liner business,” she says. “Good. You’re hired. Unofficially. Find out what happened to Calla before the shuttle comes and everyone scatters.”\n\n{p1} looks at {p2}. {p2} looks at {p1}. It was supposed to be a quiet anniversary.\n\nIt can still be a memorable one.',
   ],
   startKeys: [],
   flags: [],
@@ -34,7 +34,7 @@ const halcyonAurora: CaseDef = {
         { id: 'o1-cause', label: 'Find out what killed her', requires: 'f-anaphylaxis', hints: ['Someone on this station is qualified to say how she died.', 'The station medic has examined her. Go to People → Dr Sol Ferreira.', 'Ask Dr Ferreira “What killed her?”'] },
         { id: 'o1-pen', label: 'Find out why her medpen didn’t save her', requires: 'f-pen-saline', hints: ['She died holding a fired medpen. Why didn’t it work?', 'Show the medpen to someone who knows medpens.', 'Present the fired medpen to Dr Ferreira.'] },
         { id: 'o1-tea', label: 'Learn about the Director’s tea — and what was in it', requires: { all: ['f-ritual', 'f-tea-pollen'] }, hints: ['She had a famous evening ritual. And there was something glittery in her teapot.', 'PIP knows her routine. Someone who knows plants — or someone with a microscope — could identify the glitter.', 'Ask PIP “Tell us about her tea”, then present the teapot to Ines or Dr Ferreira.'] },
-        { id: 'o1-rhee', label: 'Report in to Marshal Rhee', requires: 'f-rhee-brief', hints: ['The law is two days away, but on the comm screen.', 'Go to People → Marshal Ada Rhee.', 'Ask the Marshal “What do you need from us?”'] },
+        { id: 'o1-rhee', label: 'Report in to Marshal Rhee', requires: 'f-rhee-brief', hints: ['The law is two days away — but she’s on the comm screen.', 'Go to People → Marshal Imke Rhee.', 'Ask the Marshal “What do you need from us?”'] },
       ],
       checkpoint: {
         question: 'Case conference: how did Director Voss die?',
@@ -85,7 +85,7 @@ const halcyonAurora: CaseDef = {
         wrong: {
           vent: '“At 21:15 her tea wasn’t even brewed,” says the Marshal. “She came back and boiled the kettle at half past. Read the door log again — who came in *after* that?”',
           override: '“By 22:30 she’d been gone for half an hour or more,” PIP says miserably. “She drank at 21:45. Always 21:45.”',
-          tour: '“Ines’s lamp says the tin is clean as a whistle,” says the Marshal. “The pollen went into the *pot*. When was the pot brewed — and who walked in while it steeped?”',
+          tour: '“Ines’s lamp says the tin is as clean as a whistle,” says the Marshal. “The pollen went into the *pot*. When was the pot brewed — and who walked in while it steeped?”',
           default: 'Line up the brewing, the door log and the drinking.',
         },
         hints: ['Voss brewed a fresh pot at 21:30 and drank at 21:45. Was the pollen in the leaves, or added to the pot?', 'Under the UV lamp the tin is clean and the pot glows. So it went in between 21:30 and 21:45. What does the door log say happened in those fifteen minutes?', 'At 21:40 Voss herself let in a VISITOR pass, who left at 21:44 — the only person in her office while the tea steeped.'],
@@ -166,7 +166,7 @@ const halcyonAurora: CaseDef = {
       { id: 'm-accident', label: 'Arranged an airlock accident and moved her back to her office' },
     ],
     motives: [
-      { id: 'mo-sale', label: 'She was about to cancel the Corvane sale — and his career and commission with it' },
+      { id: 'mo-sale', label: 'She was about to cancel the Corvane sale — and the career and commission riding on it' },
       { id: 'mo-budget', label: 'Revenge for the engineering budget cuts' },
       { id: 'mo-garden', label: 'To save the Garden Dome from the sale' },
       { id: 'mo-deport', label: 'To avoid being deported' },

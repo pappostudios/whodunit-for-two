@@ -43,10 +43,10 @@ export function Epilogue() {
             {seg.clues.map((k) => {
               const found = has(k);
               const l = keyLabel(idx, k);
-              const label = l.kind === 'evidence' ? l.label : l.label.length > 70 ? `${l.label.slice(0, 68)}…` : l.label;
+              const label = l.label;
               return (
                 <span key={k} className={`clue-chip ${found ? 'found' : 'missed'}`} title={found ? t('foundIt') : t('missedIt')}>
-                  {found ? '✓' : '✗'} <span className="sr-only">{found ? t('foundIt') : t('missedIt')}:</span> {label}
+                  {found ? '✓' : '✗'} <span className="sr-only">{found ? t('foundIt') : t('missedIt')}:</span> <Rich text={label} className="inline-rich" />
                 </span>
               );
             })}

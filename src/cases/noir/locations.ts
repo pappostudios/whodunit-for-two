@@ -27,7 +27,7 @@ export const locations: Location[] = [
         id: 'b4-shelf',
         label: 'The luggage shelf',
         text:
-          'Hatboxes, a dressing case, a cocktail shaker in its own leather holster — and a handsome walnut travelling case lying **open and empty**, its crimson velvet pressed into the shape of something small and harp-like on a heavy round base. There is no soot in the hollow. A brass plaque on the lid.',
+          'Hatboxes, a dressing case, a cocktail shaker in its own leather holster — and a handsome walnut travelling case lying **open and empty**, its crimson velvet pressed into the shape of something small and harp-like on a heavy round base. A film of soot lies inside the empty hollow. A brass plaque on the lid.',
         grants: ['lyre-case'],
       },
       {
@@ -40,7 +40,7 @@ export const locations: Location[] = [
       {
         id: 'b4-berth',
         label: 'The berth',
-        text: 'Monogrammed sheets, turned down by Finch at 21:45 and never slept in. Flung across the pillow: a long **lilac silk scarf** that smells of violets and expensive regret.',
+        text: 'Monogrammed sheets, turned down by Finch before dinner and never slept in. Flung across the pillow: a long **lilac silk scarf** that smells of violets and expensive regret.',
         grants: ['scarf'],
       },
       {
@@ -77,7 +77,7 @@ export const locations: Location[] = [
         id: 'cb-corridor',
         label: 'Pace the corridor',
         text:
-          '{p1} times it while {p2} walks: from the Dining Car vestibule door to B4 is **twelve paces** — under half a minute at a brisk walk. B4 is the first occupied door you reach coming from the dining car. From the front end, Car A, you would have to pass B5 and B6 first.',
+          '{p1} times it while {p2} walks: from the Dining Car vestibule door to B4 is **twelve paces** — under half a minute at a brisk walk. B4 is the first occupied door you reach coming from the Dining Car. From the front end, Car A, you would have to pass B5 and B6 first.',
       },
       {
         id: 'cb-b5',
@@ -114,7 +114,7 @@ export const locations: Location[] = [
         id: 'dn-vestibule',
         label: 'The vestibules',
         text:
-          'Rattling, rain-swept little platforms between the cars. Forward: twelve paces to B4. Back: the Lounge Car door opens right by the piano corner. If you were walking from the Lounge Car to Car B, you would cross this whole car — past the galley hatch — and meet nobody, once the dining car had closed.',
+          'Rattling, rain-swept little platforms between the cars. Forward: twelve paces to B4. Back: the Lounge Car door opens right by the piano corner. If you were walking from the Lounge Car to Car B, you would cross this whole car — past the galley hatch — and meet nobody, once the Dining Car had closed.',
         grants: ['f-layout'],
       },
     ],
@@ -125,7 +125,7 @@ export const locations: Location[] = [
     short: 'Candle-lamps, armchairs, a piano behind the palms.',
     scene: 'ballroom',
     description:
-      'The Meridian’s pride: deep armchairs along the aisle, a little mirrored bar, brass and velvet everywhere. In the Moonlight Hour only the tiny table candle-lamps are lit. At the **front end**, behind a screen of potted palms and right beside the front vestibule door, stands the **piano** — where Teddy Marchetti is currently playing something sad and slow for nobody in particular.',
+      'The Meridian’s pride: deep armchairs along the aisle, a little mirrored bar, brass and velvet everywhere. In the Moonlight Hour only the tiny table candle-lamps are lit. At the **front end**, behind a screen of potted palms and right beside the front vestibule door, stands the **piano** — where Teddy Marchetti plays most of the night, something sad and slow for nobody in particular.',
     spots: [
       {
         id: 'lg-armchairs',
@@ -287,7 +287,7 @@ export const locations: Location[] = [
     scene: 'kitchen',
     requires: 'chapter2',
     lockedText: 'Opens in chapter 2',
-    description: 'A galley the size of a wardrobe at the front of the Dining Car, with a stove, a copper cocoa pan and a hatch onto the dining car aisle. Benny Okafor, the steward, keeps it so clean you could perform surgery in it, and has asked Dr Brandt not to.',
+    description: 'A galley the size of a wardrobe at the front of the Dining Car, with a stove, a copper cocoa pan and a hatch onto the Dining Car aisle. Benny Okafor, the steward, keeps it so clean you could perform surgery in it, and has asked Dr Brandt not to.',
     spots: [
       {
         id: 'gl-stove',
@@ -298,7 +298,7 @@ export const locations: Location[] = [
         id: 'gl-hatch',
         label: 'Look out through the hatch',
         text:
-          '{lead} crouches where Benny stands at the stove and peers out of the hatch while {partner} walks down the dining car. All {lead} can see is a moving strip of jacket and a pair of cuffs. “Very elegant cuffs,” {lead} reports. “No idea who you are.”',
+          '{lead} crouches where Benny stands at the stove and peers out of the hatch while {partner} walks down the Dining Car. All {lead} can see is a moving strip of jacket and a pair of cuffs. “Very elegant cuffs,” {lead} reports. “No idea who you are.”',
         grants: ['f-hatch'],
       },
     ],

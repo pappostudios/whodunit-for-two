@@ -29,7 +29,7 @@ Each case has three chapters, a cast of suspects, 25–35 pieces of evidence, do
 - Suspects with dossiers, question menus and "present evidence".
 - A notebook that logs facts automatically, plus free notes and a timeline.
 - Three-tier hints, chapter checkpoints, an epilogue that shows which clues you found and missed, stats and a duo rank.
-- The fantasy case adds party classes (Rogue, Cleric, Bard, Wizard, Ranger) with once-per-chapter abilities and d20 checks for bonus flavour (dice never block a required clue).
+- The fantasy case adds party classes (Rogue, Cleric, Bard, Wizard, Ranger) with once-per-chapter abilities and d20 checks for bonus flavor (dice never block a required clue).
 - Each theme has its own look, hand-made SVG art and optional ambient sound (off by default).
 - Adjustable text size, reduced motion, keyboard and screen-reader support.
 

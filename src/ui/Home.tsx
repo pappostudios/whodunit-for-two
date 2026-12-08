@@ -12,13 +12,13 @@ export function Home({ onPlay }: { onPlay: (r: Route) => void }) {
   const { settings, setSettings } = useSettings();
   const showHidden = typeof location !== 'undefined' && location.search.includes('dev=1');
   const cases = CASES.filter((c) => (showHidden || !c.meta.hidden) && c.meta.lang === settings.lang);
-  const [selected, setSelected] = useState(cases[0]?.meta.id ?? '');
   const [p1, setP1] = useState(settings.players[0]);
   const [p2, setP2] = useState(settings.players[1]);
   const [level, setLevel] = useState<HintLevel>(settings.hintLevel);
   const [showSettings, setShowSettings] = useState(false);
   const [saves, setSaves] = useState(() => listSaves());
   const saveMap = useMemo(() => new Map(saves.map((s) => [s.caseId, s])), [saves]);
+  const [selected, setSelected] = useState(() => cases.find((c) => c.meta.id === saves[0]?.caseId)?.meta.id ?? cases[0]?.meta.id ?? '');
 
   const start = () => {
     const players: [string, string] = [p1.trim() || t('player1Default'), p2.trim() || t('player2Default')];

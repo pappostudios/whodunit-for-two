@@ -9,5 +9,5 @@ export const meta: CaseMeta = {
   duration: 60,
   difficulty: 2,
   blurb:
-    'Halcyon Ring is the coziest station in the outer system: hanging gardens, a tea house and one very judgmental cleaning bot. Tonight, during the aurora, its director died.',
+    'Halcyon Ring is the cosiest station in the outer system: hanging gardens, a tea house and one very judgemental cleaning bot. Tonight, during the aurora, its director died.',
 };

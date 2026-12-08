@@ -30,7 +30,7 @@ export const evidence: Evidence[] = [
     icon: 'box',
     short: 'Lyre-shaped hollow. Nothing in it.',
     description:
-      'A handsome walnut travelling case from the luggage shelf, lined with crimson velvet. It lies open and **empty**: the velvet is pressed into a hollow shaped like a small harp on a heavy round base. There is no soot inside the hollow — whatever lived here was taken out before the soot came in. A brass plaque on the lid reads:',
+      'A handsome walnut travelling case from the luggage shelf, lined with crimson velvet. It lies open and **empty**: the velvet is pressed into a hollow shaped like a small harp on a heavy round base. A fine film of soot lies inside the hollow too — whatever lived here was already gone when the soot came in. A brass plaque on the lid reads:',
     document: { style: 'card', body: '**THE GOLDEN LYRE**\n*Songwriter of the Year, 1927*\nAugustus Crane' },
   },
   {
@@ -125,7 +125,7 @@ export const evidence: Evidence[] = [
       style: 'log',
       title: 'Conductor’s Log — Train 714 — O. Finch',
       body:
-        '21:35 — All aboard. Rain. Dining car reports the champagne “adequate”.\n21:45 — Tickets punched, Cars A & B, except **B4** (Mr Crane “not to be disturbed”; door shut on my hat).\n23:25 — Car B. **Miss Lark leaving B4 in tears.** Not my business. Noted anyway.\n23:47 — B4 rings: heating “arctic”.\n23:48 — **B4 ticket punched at last. Mr Crane alive** and complaining. Orders cocoa “at midnight SHARP”. Passed to the steward.\n23:52 — Grenmoor Tunnel. 23:58 — Out. All well.\n00:00 — Steward reports **B4 does not answer**. Tray left at the door.\n00:30 — ALARM. Miss Ashby. Mr Crane dead in B4. Inspector Quill informed. Heaven help us.',
+        '21:35 — All aboard. Rain. Dining Car reports the champagne “adequate”.\n21:45 — Tickets punched, Cars A & B, except **B4** (Mr Crane “not to be disturbed”; door shut on my hat).\n23:25 — Car B. **Miss Lark leaving B4 in tears.** Not my business. Noted anyway.\n23:47 — B4 rings: heating “arctic”.\n23:48 — **B4 ticket punched at last. Mr Crane alive** and complaining. Orders cocoa “at midnight SHARP”. Passed to the steward.\n23:52 — Grenmoor Tunnel. 23:58 — Out. All well.\n00:00 — Steward reports **B4 does not answer**. Tray left at the door.\n00:30 — ALARM. Miss Ashby. Mr Crane dead in B4. Inspector Quill informed. Heaven help us.',
     },
   },
   {
@@ -145,6 +145,7 @@ export const evidence: Evidence[] = [
     description: 'A fat pigskin briefcase from under Crane’s berth, monogrammed **A.C.** in gold. The lock has **three brass dials**, each turning 0 to 9.',
     puzzle: 'p-briefcase',
     revealed: {
+      short: 'Open. Papers, contracts, a diary.',
       description: 'The briefcase is open. Inside: a contract on heavy studio paper, a leather diary, a will, a crumpled note, and a telegram covered in nonsense words.',
     },
   },
@@ -216,6 +217,7 @@ export const evidence: Evidence[] = [
     },
     puzzle: 'p-telegram',
     revealed: {
+      short: 'Decoded with the Meridian codebook.',
       description: 'Decoded with Finch’s codebook card, the telegram is perfectly clear — and so is why Crane needed a certain piano player to keep quiet.',
       document: {
         style: 'telegram',
@@ -307,7 +309,7 @@ export const evidence: Evidence[] = [
     id: 'cigarette-case',
     name: 'Silver cigarette case',
     icon: 'box',
-    short: 'Under the mail sacks in the baggage car.',
+    short: 'Under the mail sacks in the Baggage Car.',
     description: 'A slim silver cigarette case, dropped between the mail sacks. Engraved inside the lid: *“L.C. — from Uncle A., who expects it back.”* Three cigarettes left, and a pawn ticket.',
   },
   {

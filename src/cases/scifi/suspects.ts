@@ -13,7 +13,7 @@ export const suspects: Suspect[] = [
   /* ---------------- NPC: the Marshal ---------------- */
   {
     id: 'rhee',
-    name: 'Marshal Ada Rhee',
+    name: 'Marshal Imke Rhee',
     role: 'Outer-system marshal (on the comm link)',
     npc: true,
     tagline: 'Two days away. Dry as vacuum.',
@@ -24,7 +24,7 @@ export const suspects: Suspect[] = [
         id: 'brief',
         label: 'Marshal, what do you need from us?',
         lines: [
-          'You two are the pair who solved that business on the cruise liner. Don’t look modest, it was in every feed. I’m two days out, and the supply shuttle docks in thirty hours. Once it does, half this station scatters.',
+          'You two are the pair who solved that business on the cruise liner. Don’t look modest, it was in every feed. I’m two days out, and the supply shuttle docks tomorrow morning. Once it does, half this station scatters.',
           'So: you’re my deputies. Unofficial, unpaid, extremely appreciated. Find out what happened to Calla Voss.',
           ['lead', 'You think it wasn’t an accident.'],
           'I think a woman who kept a medpen within reach for twelve years died holding one. That bothers me. PIP will open anything you need — within reason. Mine, not its.',
@@ -261,7 +261,7 @@ export const suspects: Suspect[] = [
         id: 'sale',
         label: 'Tell us about the sale.',
         lines: [
-          'Corvane buys Halcyon, invests in it, everyone keeps their jobs, the tea house gets a new roof. Calla drove a hard bargain, but she was ready.',
+          'Corvane buys Halcyon, invests in it, everyone keeps their jobs, the Tea House gets a new roof. Calla drove a hard bargain, but she was ready.',
           'Why on earth would I hurt her? She was about to *sign*. Tonight was meant to be the best night of my career.',
         ],
         grants: ['f-theo-sign'],
@@ -471,7 +471,7 @@ export const suspects: Suspect[] = [
       {
         id: 'voss',
         label: 'What was she like as a patient?',
-        lines: ['Terrible. Never carried her pen. I nagged for a year until she agreed to keep it in a cradle on her desk, “where it can watch me work”. Twelve feet from her tea nook. Close enough, I thought.'],
+        lines: ['Terrible. Never carried her pen. I nagged for a year until she agreed to keep it in a cradle on her desk, “where it can watch me work”. Four metres from her tea nook. Close enough, I thought.'],
       },
       {
         id: 'patient',

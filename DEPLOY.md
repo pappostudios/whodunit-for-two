@@ -11,7 +11,7 @@ The game is a fully static site (no backend, no API keys). Any static host works
 
 ## Option B: any static host
 
-Upload the contents of `dist/` to GitHub Pages, Cloudflare Pages, Vercel, Surge or a plain web server. The build uses relative paths (`base: './'`), so it works from a sub-folder too. Serve over HTTPS so the offline service worker can install.
+Upload the contents of `dist/` to GitHub Pages, Cloudflare Pages, Vercel, Surge or a plain web server. The build uses relative paths (`base: './'`), so it works from a subfolder too. Serve over HTTPS so the offline service worker can install.
 
 ## Option C: your own Wi-Fi, no internet needed
 

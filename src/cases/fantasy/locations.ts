@@ -7,7 +7,7 @@ export const locations: Location[] = [
     short: 'Where the feast was. Still warm.',
     scene: 'tavern',
     description:
-      'Low beams hung with dried hops, a fire burning down to embers, and the wreckage of a magnificent feast. Paper-lantern scraps and paint pots litter a side table. Two staircases lead up: the **main stair** to the guest corridor, and the narrow **tower stair** that climbs straight to the festival roof.',
+      'Low beams hung with dried hops, a fire burning down to embers, and the wreckage of a magnificent feast. Paper-lantern scraps and paint pots litter a side table. Two staircases lead up: the **main stair** to the guest corridor, and the narrow **tower stair** that climbs straight to the Festival Roof.',
     spots: [
       {
         id: 'cr-feast',
@@ -66,7 +66,7 @@ export const locations: Location[] = [
         id: 'rk-body',
         label: 'Corvin’s body',
         text:
-          'He sits slumped in the armchair as if dozing, a boar-hilted dagger standing out of his chest. And yet — there is hardly any blood. A stab to the heart should have soaked his shirt; this barely stained it. His **lips and fingertips are blue-grey**. On his right hand, a heavy signet ring; around his neck, a silver locket. You take both, gently.',
+          'He sits slumped in the armchair as if dozing, a boar-hilted dagger in his chest. And yet — there is hardly any blood. A stab to the heart should have soaked his shirt; this barely stained it. His **lips and fingertips are blue-grey**. On his right hand, a heavy signet ring; around his neck, a silver locket. You take both, gently.',
         grants: ['f-little-blood', 'f-blue-lips', 'dagger', 'seal-ring', 'locket'],
       },
       {
@@ -175,7 +175,7 @@ export const locations: Location[] = [
     requires: 'chapter2',
     lockedText: 'Opens in chapter 2',
     description:
-      'A flat roof with a low parapet, dusted with snow and soot. A cold iron brazier, a long brass lantern pole, a weathervane shaped like a lark. On the yard side, an icy **outer stair** zig-zags down to the stable.',
+      'A flat roof with a low parapet, dusted with snow and soot. A cold iron brazier, a long brass lantern pole, a weathervane shaped like a lark. On the yard side, an icy **outer stair** zigzags down to the stable.',
     spots: [
       {
         id: 'rf-brazier',

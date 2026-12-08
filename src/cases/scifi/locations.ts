@@ -274,7 +274,7 @@ export const locations: Location[] = [
         id: 'qu-theo-wardrobe',
         label: 'Cabin 9: the wardrobe',
         requires: 'chapter3',
-        text: 'Three identical grey suits and one grey jacket hung up slightly crooked, as if in a hurry. It smells of new carpet. Specks of gold dust cling to the seam of the right-hand pocket.',
+        text: 'Three identical grey suits and one grey jacket hung up slightly crooked, as if in a hurry. The jacket smells of new carpet. Specks of gold dust cling to the seam of the right-hand pocket.',
         grants: ['grey-jacket'],
       },
       {

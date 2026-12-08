@@ -6,7 +6,7 @@ import type { Contradiction, Fact } from '../../engine/types';
 
 export const facts: Fact[] = [
   /* ---------- Chapter 1 ---------- */
-  { id: 'f-rhee-brief', kind: 'story', text: 'Marshal Ada Rhee, two days away by patrol cutter, has deputised you over the comm link: find out what happened to Director Voss before the supply shuttle arrives and everyone scatters. PIP, the station AI, will open whatever needs opening.' },
+  { id: 'f-rhee-brief', kind: 'story', text: 'Marshal Imke Rhee, two days away by patrol cutter, has deputised you over the comm link: find out what happened to Director Voss before the supply shuttle arrives and everyone scatters. PIP, the station AI, will open whatever needs opening.' },
   { id: 'f-found', kind: 'clue', text: 'Director Voss missed her 22:30 Aurora Speech. PIP opened her office door and found her in her tea nook. Dr Ferreira and Chief Quintero were there within two minutes.', time: { start: 1352 }, place: 'office', who: ['sol', 'mars'] },
   { id: 'f-body-signs', kind: 'clue', text: 'Voss’s face and throat are swollen and blotched with hives, as if her body fought something it couldn’t win. She is clutching a fired medpen. No wound, no struggle, no mess.' },
   { id: 'f-anaphylaxis', kind: 'clue', text: 'Dr Ferreira: Director Voss died of anaphylaxis — a massive allergic reaction — at about 21:45–21:55. With a working medpen she would have lived.', time: { start: 1305, end: 1315 }, place: 'office', who: ['voss'] },

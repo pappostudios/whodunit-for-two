@@ -5,7 +5,7 @@ import type { Contradiction, Fact } from '../../engine/types';
 
 export const facts: Fact[] = [
   /* ---------- Chapter 1 ---------- */
-  { id: 'f-reeve-account', kind: 'story', text: 'Reeve Odalys Fenn: the bell rang just before one. Brother Tamsin was in the Rookery doorway, white as milk, pointing at Captain Vane’s dagger in Corvin’s chest. The road is snowed in; the Duke’s inquisitor arrives at dawn and hangs whoever looks guiltiest.' },
+  { id: 'f-reeve-account', kind: 'story', text: 'Reeve Odalys Fenn: the bell rang just before one. Brother Tamsin was in the Rookery doorway, white as milk, pointing at Captain Vane’s dagger in Corvin’s chest. The road is snowed in; the Duke’s inquisitor arrives at dawn and arrests whoever looks guiltiest.' },
   { id: 'f-alarm', kind: 'clue', text: 'Brother Tamsin raised the alarm at about two minutes to one (00:58). Corvin was dead in his armchair.', time: { start: 1498 }, place: 'rookery', who: ['tamsin'], about: ['tamsin'] },
   { id: 'f-little-blood', kind: 'clue', text: 'The stab wound barely bled. Corvin’s heart had already stopped when the dagger went in — the stabbing came *after* death.' },
   { id: 'f-blue-lips', kind: 'clue', text: 'Corvin’s lips and fingertips are tinged blue-grey. He looks as if he simply nodded off in his chair.' },
@@ -24,7 +24,7 @@ export const facts: Fact[] = [
   { id: 'f-quarrel-sela', kind: 'clue', text: 'At 22:30 Dagny overheard Sela and Corvin arguing in the corridor: she begged to be released; he laughed.', time: { start: 1350 }, place: 'corridor', who: ['sela'], about: ['sela'] },
   { id: 'f-dagger-table', kind: 'clue', text: 'Captain Vane carved the boar at 22:00 and left his dagger on the feast table. It lay there in plain sight for anyone to take, and was gone by the time Dagny cleared up after midnight.', time: { start: 1320 }, place: 'common-room', who: ['roderick'], about: ['roderick'] },
   { id: 'f-dagger-grease', kind: 'clue', text: 'The grease and rosemary on the dagger are from the roast boar: the blade went straight from the feast table to the Rookery, unwiped.', about: ['roderick'] },
-  { id: 'f-tamsin-hiccups', kind: 'clue', text: 'Brother Tamsin hiccups when he is nervous. Or fibbing. He has been hiccuping on and off all night.', about: ['tamsin'] },
+  { id: 'f-tamsin-hiccups', kind: 'clue', text: 'Brother Tamsin hiccups when he is nervous, which tonight is always. He has been hiccuping on and off all night.', about: ['tamsin'] },
   { id: 'f-tamsin-common', kind: 'claim', text: 'Brother Tamsin: “From a quarter past midnight I was scrubbing tankards in the common room with Dagny. I couldn’t have hurt anyone!”', time: { start: 1455, end: 1485 }, place: 'common-room', who: ['tamsin'], about: ['tamsin'] },
   { id: 'f-dagny-tamsin', kind: 'clue', text: 'Dagny confirms: Brother Tamsin was with her in the common room from 00:15 until he went up “to bed” at 00:45.', time: { start: 1455, end: 1485 }, place: 'common-room', who: ['tamsin', 'dagny'], about: ['tamsin', 'dagny'] },
   { id: 'f-tamsin-found', kind: 'claim', text: 'Brother Tamsin: “I went up, saw his door ajar, looked in — and rang the bell at once!”', about: ['tamsin'], false: true },
@@ -43,13 +43,13 @@ export const facts: Fact[] = [
   { id: 'f-cipher-moons', kind: 'clue', text: 'Corvin wrote his secrets in a shift cipher: “step back by my moons” — each letter moved back by the number of moons on his seal.' },
   { id: 'ledger-decoded', kind: 'clue', text: 'Decoded ledger: Corvin was blackmailing S.M. & F.P. (a secret wedding), Y.V. (the Grumpy Duke pamphlets), D.I. (watered ale), R.V. (desertion) and B.T. — Brother Tamsin — over the temple **bell fund** he gambled away. The Abbess arrives at the Thaw.' },
   { id: 'f-headcount', kind: 'clue', text: 'Dagny counted heads at the top of the tower stair at 23:40: everyone was on the roof — except Brother Tamsin, who came up puffing at about 23:55 saying he’d “been to the privy”.', time: { start: 1420, end: 1435 }, place: 'roof', who: ['sela', 'fenwick', 'ysolde', 'roderick', 'dagny'], about: ['tamsin', 'sela', 'fenwick', 'ysolde', 'roderick', 'dagny'] },
-  { id: 'f-tamsin-late', kind: 'clue', text: 'Lady Ysolde: the friar wasn’t there when they climbed. He turned up just as the lighting began, around 23:55 — no lantern, red as a beet.', time: { start: 1435 }, place: 'roof', who: ['tamsin'], about: ['tamsin'] },
+  { id: 'f-tamsin-late', kind: 'clue', text: 'Lady Ysolde: the friar wasn’t there when they climbed. He turned up just as the lighting began, around 23:55 — no lantern, red as a beetroot.', time: { start: 1435 }, place: 'roof', who: ['tamsin'], about: ['tamsin'] },
   { id: 'f-sela-brazier', kind: 'clue', text: 'Sela tended the lighting brazier from 23:40 and lit every lantern herself. She never left it until just after midnight.', time: { start: 1420, end: 1445 }, place: 'roof', who: ['sela'], about: ['sela'] },
   { id: 'f-fenwick-lute', kind: 'clue', text: 'Fenwick played the lute on the roof without stopping from 23:40 until just after midnight. (Everyone heard. Everyone.)', time: { start: 1420, end: 1445 }, place: 'roof', who: ['fenwick'], about: ['fenwick'] },
   { id: 'f-roderick-pole', kind: 'clue', text: 'Captain Vane held the long lantern pole on the roof from 23:40 until he left with the Reeve at 00:10. Nobody else could lift it.', time: { start: 1420, end: 1450 }, place: 'roof', who: ['roderick'], about: ['roderick'] },
   { id: 'f-ysolde-ladder', kind: 'clue', text: 'Lady Ysolde and Dagny held the lantern ladder together from 23:40 until they came down at 00:15.', time: { start: 1420, end: 1455 }, place: 'roof', who: ['ysolde', 'dagny'], about: ['ysolde', 'dagny'] },
   { id: 'f-ysolde-swan', kind: 'clue', text: 'During the whole lantern handout (23:30–23:40) Lady Ysolde sat in the common room painting a “swan” on her lantern. It looked like a duck. She then climbed with Dagny.', time: { start: 1410, end: 1420 }, place: 'common-room', who: ['ysolde'], about: ['ysolde'] },
-  { id: 'f-reeve-gate', kind: 'clue', text: 'Reeve Fenn: from 00:10 until the alarm at 01:00 Captain Vane stood the gate watch with her and never left her sight.', time: { start: 1450, end: 1500 }, place: 'gatehouse', who: ['roderick'], about: ['roderick'] },
+  { id: 'f-reeve-gate', kind: 'clue', text: 'Reeve Fenn: from 00:10 until the alarm just before one, Captain Vane stood the gate watch with her and never left her sight.', time: { start: 1450, end: 1500 }, place: 'gatehouse', who: ['roderick'], about: ['roderick'] },
   { id: 'f-sela-room', kind: 'claim', text: 'Sela: “After the release I went straight to my room and slept.”', time: { start: 1445, end: 1498 }, place: 'sela-room', who: ['sela'], about: ['sela'], false: true },
   { id: 'f-fenwick-room', kind: 'claim', text: 'Fenwick: “After the release? My room. Composing. Alone. Very alone.”', time: { start: 1445, end: 1498 }, place: 'fenwick-room', who: ['fenwick'], about: ['fenwick'], false: true },
   { id: 'f-lovers', kind: 'clue', text: 'Sela and Fenwick confess: at 00:05 they slipped down the outer stair to the stable hayloft and stayed there until the alarm. They were married in secret a week ago — by Brother Tamsin.', time: { start: 1445, end: 1498 }, place: 'stable', who: ['sela', 'fenwick'], about: ['sela', 'fenwick'] },
@@ -63,7 +63,7 @@ export const facts: Fact[] = [
 
   /* ---------- Chapter 3 ---------- */
   { id: 'f-reeve-privy', kind: 'clue', text: 'Reeve Fenn: at 23:45 she went down to the privy at the end of the upstairs corridor. Nobody else was there — but someone inside the linen closet was hiccuping.', time: { start: 1425 }, place: 'corridor', about: ['tamsin'] },
-  { id: 'f-roll-unticked', kind: 'clue', text: 'Seven lanterns flew. The only name on the roll never ticked as lit is Brother Tamsin’s — and his lantern lies unlit in the linen closet, beside the Rookery.', about: ['tamsin'] },
+  { id: 'f-roll-unticked', kind: 'clue', text: 'Seven lanterns flew. The only name on the roll never ticked as lit is Brother Tamsin’s — and his lantern lies unlit in the linen closet, opposite the Rookery.', about: ['tamsin'] },
   { id: 'f-roof-exposed', kind: 'clue', text: 'Brother Tamsin’s story of being on the roof from 23:40 has collapsed: he was in the upstairs corridor during the very minutes Corvin’s room stood empty.', about: ['tamsin'] },
   { id: 'f-alarm-gap', kind: 'clue', text: 'Tamsin left the common room at 00:45 but only rang the bell at 00:58 — thirteen minutes, not “at once”. Just when Ysolde heard splashing next door.', about: ['tamsin'] },
   { id: 'f-tamsin-gambling', kind: 'clue', text: 'Brother Tamsin breaks down: he lost the temple bell fund at dice in Saltmere, Corvin found out, and he has been paying ever since. “But I didn’t — hic — I wouldn’t —”', about: ['tamsin'] },
@@ -74,7 +74,7 @@ export const contradictions: Contradiction[] = [
     id: 'k-roof',
     claim: 'f-tamsin-roof',
     disprovedBy: { any: ['f-headcount', 'f-tamsin-late', 'f-roll-unticked', 'f-reeve-privy'] },
-    text: 'The friar was *not* on the roof from 23:40. Dagny’s headcount, Ysolde’s memory, the unticked lantern roll and the Reeve’s hiccuping closet all put him somewhere else — in the empty upstairs corridor, next to the Rookery.',
+    text: 'The friar was *not* on the roof from 23:40. Dagny’s headcount, Ysolde’s memory, the unticked lantern roll and the Reeve’s hiccuping closet all put him somewhere else — in the empty upstairs corridor, opposite the Rookery.',
     grants: ['f-roof-exposed'],
   },
   {

@@ -54,12 +54,21 @@ export function Game({ caseId, fresh, onExit }: Props) {
     if (state) saveGame(state);
   }, [state]);
 
-  // play-time tracking
+  // play-time tracking: counts only while the tab is visible and someone touched it in the last 3 minutes
   useEffect(() => {
+    let last = Date.now();
+    const poke = () => { last = Date.now(); };
+    const evs = ['pointerdown', 'keydown', 'wheel', 'touchstart'] as const;
+    evs.forEach((e) => window.addEventListener(e, poke, { passive: true }));
     const id = window.setInterval(() => {
-      if (document.visibilityState === 'visible') setState((s) => (s && !s.solved ? { ...s, playMs: s.playMs + 10000 } : s));
+      if (document.visibilityState === 'visible' && Date.now() - last < 180000) {
+        setState((s) => (s && !s.solved ? { ...s, playMs: s.playMs + 10000 } : s));
+      }
     }, 10000);
-    return () => clearInterval(id);
+    return () => {
+      clearInterval(id);
+      evs.forEach((e) => window.removeEventListener(e, poke));
+    };
   }, []);
 
   const toast = useCallback((msg: string) => {

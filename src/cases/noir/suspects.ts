@@ -104,7 +104,7 @@ export const suspects: Suspect[] = [
         id: 'train',
         label: 'Tell us about your train.',
         lines: [
-          'With pleasure! Front to back: the **Baggage Car**, **Sleeping Car A**, **Sleeping Car B**, the **Dining Car** with the galley at its front end, the **Lounge Car**, and the **Observation Car** at the tail. To go from the lounge to Car B you pass forward through the dining car. From the observation car the only way forward is down the whole lounge aisle, past the armchairs.',
+          'With pleasure! Front to back: the **Baggage Car**, **Sleeping Car A**, **Sleeping Car B**, the **Dining Car** with the galley at its front end, the **Lounge Car**, and the **Observation Car** at the tail. To go from the lounge to Car B you pass forward through the Dining Car. From the Observation Car the only way forward is down the whole lounge aisle, past the armchairs.',
           'And the lounge piano, I’ll have you know, is a genuine Halloway Grand **pianola**. Load a roll, push the lever, and it plays itself — flawlessly — on nights with no pianist. Mr Marchetti calls it “the competition”. He won’t let anybody touch it.',
         ],
         grants: ['f-layout', 'f-pianola'],
@@ -131,7 +131,7 @@ export const suspects: Suspect[] = [
         label: 'Where were you during the tunnel?',
         requires: 'chapter2',
         lines: [
-          'Car A, turning down beds, from 23:49 until five past twelve. Before that, after my rounds in Car B, I was in Car A too — apart from my trip to B4 at 23:48. Miss Ashby went past me towards the baggage car at twenty to twelve — said she’d left her spectacles in her trunk. Young Mr Crane at a quarter to — “cigarettes from my valise”.',
+          'Car A, turning down beds, from 23:49 until five past twelve. Before that, after my rounds in Car B, I was in Car A too — apart from my trip to B4 at 23:48. Miss Ashby went past me towards the Baggage Car at twenty to twelve — said she’d left her spectacles in her trunk. Young Mr Crane at a quarter to — “cigarettes from my valise”.',
           'Nobody came back past me from the baggage end until **five past twelve**, when the pair of them came back together, not speaking, both very pink. I assumed romance. Now I assume nothing.',
         ],
         grants: ['f-finch-car-a'],
@@ -204,8 +204,8 @@ export const suspects: Suspect[] = [
       },
       {
         id: 'closing',
-        label: 'When did the dining car close?',
-        lines: ['Half past eleven, sharp, like the menu says. Mr Lionel was the last — three brandies, “put it on Uncle”. I shooed him out at half past and he went forward, toward the sleepers. After that the dining car was empty and I was in my galley with the cocoa pan.'],
+        label: 'When did the Dining Car close?',
+        lines: ['Half past eleven, sharp, like the menu says. Mr Lionel was the last — three brandies, “put it on Uncle”. I shooed him out at half past and he went forward, towards the sleepers. After that the Dining Car was empty and I was in my galley with the cocoa pan.'],
         grants: ['f-benny-closed'],
       },
       {
@@ -280,7 +280,7 @@ export const suspects: Suspect[] = [
         label: 'What did you think of Augustus Crane?',
         lines: [
           'He tipped in compliments and collected in cash. At dinner he stood up and sold a song to the pictures for fifty thousand dollars, and everybody clapped. I clapped. I’m a professional.',
-          ['lead', 'Mrs Quill says you went white.'],
+          ['lead', 'The Inspector says you went white.'],
           'It’s the jacket. It reflects.',
         ],
       },
@@ -409,7 +409,7 @@ export const suspects: Suspect[] = [
         label: 'Did anyone walk past you down the aisle?',
         requires: 'chapter2',
         lines: [
-          'I was watching that aisle all night, darling — one never knows when a producer will wander past. The doctor went back to the observation car at about twenty-five to twelve with his little sketchbook.',
+          'I was watching that aisle all night, darling — one never knows when a producer will wander past. The doctor went back to the Observation Car at about twenty-five to twelve with his little sketchbook.',
           'After that? Not a soul came up from the back until the same doctor came forward at **ten past twelve**, looking moonstruck. Nobody. I’d have noticed. Being noticed is my profession; noticing is my hobby.',
         ],
         grants: ['f-aisle-vivian'],
@@ -501,7 +501,7 @@ export const suspects: Suspect[] = [
         label: 'Did anyone walk past you down the aisle?',
         requires: 'chapter2',
         lines: [
-          'The doctor fellow went back towards the observation car about twenty-five to twelve. Then nothing came up that aisle from the back — not a mouse, and I’d have challenged a mouse — until the same doctor came forward at ten past twelve, humming.',
+          'The doctor fellow went back towards the Observation Car about twenty-five to twelve. Then nothing came up that aisle from the back — not a mouse, and I’d have challenged a mouse — until the same doctor came forward at ten past twelve, humming.',
         ],
         grants: ['f-aisle-colonel'],
       },
@@ -582,11 +582,11 @@ export const suspects: Suspect[] = [
       },
       {
         id: 'lionel',
-        label: 'Lionel says you were with him in the baggage car.',
+        label: 'Lionel says you were with him in the Baggage Car.',
         requires: 'f-lionel-account',
         lines: [
           'Lionel would tell a horse its own name if it bought him a drink. …But yes. It’s true.',
-          'I was in the baggage car from twenty to twelve, picking the lock on Mr Crane’s trunk with a hairpin, to take back my letters of reference. Lionel came blundering in at a quarter to, after his IOUs. We were both so ashamed we agreed never to mention it. We walked back together at five past twelve — the cocoa tray was already outside B4 then.',
+          'I was in the Baggage Car from twenty to twelve, picking the lock on Mr Crane’s trunk with a hairpin, to take back my letters of reference. Lionel came blundering in at a quarter to, after his IOUs. We were both so ashamed we agreed never to mention it. We walked back together at five past twelve — the cocoa tray was already outside B4 then.',
         ],
         grants: ['f-penelope-account'],
       },
@@ -596,7 +596,7 @@ export const suspects: Suspect[] = [
         evidence: 'typewriter-page',
         lines: [
           '“No lil—” [She closes her eyes.] I stopped at twenty to twelve. I put the time on every page; he insisted.',
-          'Very well. I wasn’t typing. I was in the baggage car from twenty to twelve until five past, picking the lock of his trunk with a hairpin. He kept my letters of reference there, so I could never leave him. Lionel came in at a quarter to, after his own papers. We agreed to say nothing. We walked back at five past — the cocoa was outside his door already.',
+          'Very well. I wasn’t typing. I was in the Baggage Car from twenty to twelve until five past, picking the lock of his trunk with a hairpin. He kept my letters of reference there, so I could never leave him. Lionel came in at a quarter to, after his own papers. We agreed to say nothing. We walked back at five past — the cocoa was outside his door already.',
         ],
         grants: ['f-penelope-account'],
       },
@@ -604,7 +604,7 @@ export const suspects: Suspect[] = [
         evidence: 'hairpin',
         lines: [
           'Mine. It broke. I was rather proud of getting the lock open at all; I learned from a detective novel.',
-          'I was in the baggage car from twenty to twelve to five past, with Lionel from a quarter to, stealing back my own references. It is not, I think, a hanging matter. We came back together at five past and the cocoa tray was already outside B4.',
+          'I was in the Baggage Car from twenty to twelve to five past, with Lionel from a quarter to, stealing back my own references. It is not, I think, a hanging matter. We came back together at five past and the cocoa tray was already outside B4.',
         ],
         grants: ['f-penelope-account'],
       },
@@ -646,7 +646,7 @@ export const suspects: Suspect[] = [
       {
         id: 'evening',
         label: 'Where were you this evening?',
-        lines: ['In the dining car all evening, old thing. Brandy, then more brandy, then the profound contemplation of more brandy. Right through to midnight and beyond. Ask the steward. Actually, don’t ask the steward.'],
+        lines: ['In the Dining Car all evening, old thing. Brandy, then more brandy, then the profound contemplation of more brandy. Right through to midnight and beyond. Ask the steward. Actually, don’t ask the steward.'],
         grants: ['f-lionel-dining'],
       },
       {
@@ -661,10 +661,10 @@ export const suspects: Suspect[] = [
       },
       {
         id: 'finch',
-        label: 'Finch saw you go forward to the baggage car.',
+        label: 'Finch saw you go forward to the Baggage Car.',
         requires: 'f-finch-car-a',
         lines: [
-          'That man is wasted on trains; he should be running a secret service. Yes. All right. I went to the baggage car at a quarter to twelve to pinch back my IOUs from Uncle’s trunk. Penelope was already there, with a hairpin and a face like thunder.',
+          'That man is wasted on trains; he should be running a secret service. Yes. All right. I went to the Baggage Car at a quarter to twelve to pinch back my IOUs from Uncle’s trunk. Penelope was already there, with a hairpin and a face like thunder.',
           'We were there together until five past twelve. I walked her back to B5 like a gentleman — the cocoa tray was already sitting outside Uncle’s door. Then I went to bed and tried very hard to feel guilty about the wrong thing.',
         ],
         grants: ['f-lionel-account'],
@@ -676,7 +676,7 @@ export const suspects: Suspect[] = [
         requires: { all: ['chapter2', 'f-lionel-dining'] },
         lines: [
           '“Closes at 23:30 sharp.” “Shown out 23:30.” Benny, you treacherous angel.',
-          'Fine. I was shooed out at half past. At a quarter to I went forward to the baggage car to steal back my IOUs from Uncle’s trunk — and found Penelope already elbow-deep in it. We stayed together till five past twelve and walked back to her door — the cocoa tray was already sitting outside Uncle’s, next along. Not a hanging offence, surely? Only a slightly embarrassing one.',
+          'Fine. I was shooed out at half past. At a quarter to I went forward to the Baggage Car to steal back my IOUs from Uncle’s trunk — and found Penelope already elbow-deep in it. We stayed together till five past twelve and walked back to her door — the cocoa tray was already sitting outside Uncle’s, next along. Not a hanging offence, surely? Only a slightly embarrassing one.',
         ],
         grants: ['f-lionel-account'],
       },
@@ -684,8 +684,8 @@ export const suspects: Suspect[] = [
       {
         evidence: 'cigarette-case',
         lines: [
-          '“From Uncle A., who expects it back.” Well, he won’t be getting it now. …I dropped it when Penelope screamed at me. Not *that* scream — an earlier, smaller scream, in the baggage car.',
-          'All right: from a quarter to twelve until five past, I was in the baggage car with Penelope, burgling Uncle’s trunk for my IOUs. We came back together. The cocoa was outside his door. There.',
+          '“From Uncle A., who expects it back.” Well, he won’t be getting it now. …I dropped it when Penelope screamed at me. Not *that* scream — an earlier, smaller scream, in the Baggage Car.',
+          'All right: from a quarter to twelve until five past, I was in the Baggage Car with Penelope, burgling Uncle’s trunk for my IOUs. We came back together. The cocoa was outside his door. There.',
         ],
         grants: ['f-lionel-account'],
       },
@@ -730,7 +730,7 @@ export const suspects: Suspect[] = [
         id: 'where',
         label: 'Where were you during the Moonlight Hour?',
         lines: [
-          'I walked back to the observation car at about twenty-five to twelve and stayed there until about ten past, waiting for the moon. I signed the guest book. I sketched the Celeste Viaduct when we crossed it — moonlight on the sea; the only thing on this trip I came for, besides the chilblains.',
+          'I walked back to the Observation Car at about twenty-five to twelve and stayed there until about ten past, waiting for the moon. I signed the guest book. I sketched the Celeste Viaduct when we crossed it — moonlight on the sea; the only thing on this trip I came for, besides the chilblains.',
           'Then I walked forward through the lounge to my compartment. Miss Lark and the Colonel will have seen me go by. Everybody sees everything in that aisle.',
         ],
         grants: ['f-brandt-obs'],
