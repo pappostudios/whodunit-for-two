@@ -68,4 +68,31 @@ unique ids · every reference resolves · unlock graph acyclic · every evidence
 1. Write `_author/<id>.md` first: truth timeline, culprit/method/motive, clue map with ≥2 paths per deduction, red herrings and how each is cleared.
 2. Create `meta.ts` + `case.ts`, register in `src/cases/index.ts`.
 3. `npm run validate` until clean; `npm test`; `npm run e2e` (the e2e test derives a walkthrough from your data automatically).
-4. New locale? Add `src/i18n/<lang>.ts`, register in `LOCALES`, set `lang` on the case.
+4. Want it in another language? See "Translations" below.
+
+Note: `_author/` is git-ignored (it holds the solutions), so keep your own backup of the bibles.
+
+## Translations
+
+A case is written once, in `meta.lang`. Other languages are **overlays**: flat JSON files that map a *path* to translated text, so ids, requirements and logic can never drift between languages and the validator's guarantees carry over.
+
+```
+src/cases/<folder>/he/meta.json       title, tagline, blurb (home card; loaded eagerly)
+src/cases/<folder>/he/story.json      intro, victim, chapters, accusation, epilogue
+src/cases/<folder>/he/places.json     locations, spots, combos, puzzles, contradictions
+src/cases/<folder>/he/evidence.json   evidence and facts
+src/cases/<folder>/he/suspects.json   suspects, topics, presents
+src/cases/<folder>/he/answers.json    { "<puzzle-id>": ["extra accepted answer", …] }
+src/cases/<folder>/he.ts              merges the files above
+```
+
+Paths address arrays of objects by `id` and other arrays by index, for example `evidence[ledger].description`, `suspects[tamsin].topics[t-bell].lines[2]`, `accusation.wrongCulprit.roderick`. Only player-visible text is translatable (see `src/i18n/caseText.ts`).
+
+1. `npm run i18n:extract` writes the English source for every translatable case to `qa/i18n/<case-id>/*.en.json` (git-ignored).
+2. Copy each chunk to `src/cases/<folder>/<lang>/` and translate the values. Keep `{p1}`/`{p2}`/`{lead}`/`{partner}`, `**bold**`, `*italic*` and `
+`.
+3. Text puzzles (ciphers, passphrases) must be re-made in the new language; add the new answers to `answers.json` (the original answers keep working).
+4. Register it in `src/cases/index.ts` under `translations: { <lang>: { meta, load } }`.
+5. `npm run validate` also runs `scripts/i18n.ts check`: every path translated, no stale paths, placeholders intact, and the translated case passes the fair-play validator. `npm run e2e` plays every translation end to end.
+
+New UI language: add `src/i18n/<lang>.ts` (typed against `en.ts`, so a missing key is a compile error) and register it in `LOCALES` with its text direction. Right-to-left works out of the box: the CSS uses logical properties. Add a font with that script to each theme's font stacks in `themes.css`.

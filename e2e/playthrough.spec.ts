@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { CASES } from '../src/cases';
+import { CASES, loadCaseIn } from '../src/cases';
 import { accuse, perform, startCase, walkthrough, watchErrors } from './driver';
 
 /* Test names deliberately mention only case ids: no culprits, methods or motives. */
@@ -42,4 +42,24 @@ for (const entry of CASES) {
       expect(errors).toEqual([]);
     });
   });
+}
+
+/* Every translation is played end to end as well, right-to-left where the language needs it. */
+for (const entry of CASES) {
+  for (const lang of Object.keys(entry.translations ?? {})) {
+    test(`case ${entry.meta.id} in ${lang}: full playthrough`, async ({ page }) => {
+      const def = await loadCaseIn(entry, lang);
+      const errors = watchErrors(page);
+      await startCase(page, def, ['נועה', 'איתי'], lang);
+      await expect(page.locator('html')).toHaveAttribute('lang', lang);
+      if (lang === 'he') await expect(page.locator('html')).toHaveAttribute('dir', 'rtl');
+      await expect(page.locator('.objectives')).toContainText(def.chapters[0].objectives[0].label.replace(/[*_]/g, '').slice(0, 12));
+      for (const info of walkthrough(def)) await perform(page, def, info);
+      const sol = def.accusation.solution;
+      await accuse(page, sol.culprit, sol.method, sol.motive);
+      await expect(page.getByTestId('epilogue')).toBeVisible();
+      await expect(page.getByTestId('rank')).toContainText('נועה');
+      expect(errors).toEqual([]);
+    });
+  }
 }

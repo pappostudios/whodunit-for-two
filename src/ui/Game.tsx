@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { findCase } from '../cases';
+import { findCase, loadCaseIn } from '../cases';
 import {
   hasFn, indexCase, locationOpen, newGame, objectiveStatus, suspectVisible, type GameState, type Outcome,
 } from '../engine/engine';
@@ -32,14 +32,14 @@ export function Game({ caseId, fresh, onExit }: Props) {
     const entry = findCase(caseId);
     if (!entry) { setError(true); return; }
     let alive = true;
-    entry.load().then((d) => {
+    loadCaseIn(entry, settings.lang).then((d) => {
       if (!alive) return;
       setDef(d);
-      const saved = fresh ? null : loadGame(caseId);
-      setState(saved ?? newGame(d, fresh?.players ?? [t('player1Default'), t('player2Default')], fresh?.hintLevel ?? 'classic', fresh?.classes ?? null));
+      // A language switch reloads the text only; the game state is language-free and stays as it is.
+      setState((prev) => prev ?? (fresh ? null : loadGame(caseId)) ?? newGame(d, fresh?.players ?? [t('player1Default'), t('player2Default')], fresh?.hintLevel ?? 'classic', fresh?.classes ?? null));
     }).catch(() => setError(true));
     return () => { alive = false; };
-  }, [caseId, fresh]);
+  }, [caseId, fresh, settings.lang]);
 
   // theme + ambience
   useEffect(() => {

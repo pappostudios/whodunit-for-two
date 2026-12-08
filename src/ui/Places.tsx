@@ -3,7 +3,7 @@ import { Scene } from '../art/Scene';
 import { doSpot, hasFn, locationOpen, spotOpen, type GameState } from '../engine/engine';
 import { evalReq } from '../engine/req';
 import type { ClassId, Location, Spot } from '../engine/types';
-import { t } from '../i18n';
+import { skillName, t } from '../i18n';
 import { D20, reducedMotion, Rich, useGame } from './common';
 import type { HubNav } from './Hub';
 import { diceSound } from '../audio/ambience';
@@ -77,7 +77,7 @@ function PlaceView({ loc, nav }: { loc: Location; nav: HubNav }) {
   return (
     <>
       <div className="row" style={{ marginBottom: '0.6rem' }}>
-        <button className="btn small" onClick={() => nav.go('places', { place: null })}>← {t('back')}</button>
+        <button className="btn small" onClick={() => nav.go('places', { place: null })}>{t('backArrow')} {t('back')}</button>
       </div>
       <div className="scene-banner"><Scene kind={loc.scene} label={loc.name} /></div>
       <h1>{loc.name}</h1>
@@ -145,7 +145,7 @@ function SkillCheck({ spot }: { spot: Spot }) {
     <div className="lock-box" style={{ marginTop: '1rem' }}>
       {prior === undefined ? (
         <button className="btn primary" onClick={roll} data-testid={`roll-${spot.id}`}>
-          <D20 /> {t('roll', { skill: check.skill, dc: check.dc })}
+          <D20 /> {t('roll', { skill: skillName(check.skill), dc: check.dc })}
           {bonusClass && <span className="small-text"> (+3 {t(bonusClass)})</span>}
         </button>
       ) : (

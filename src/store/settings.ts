@@ -1,3 +1,5 @@
+import { detectLocale } from '../i18n';
+
 export interface Settings {
   textSize: 0 | 1 | 2 | 3;
   reduceMotion: boolean;
@@ -12,7 +14,7 @@ const KEY = 'cc.settings.v1';
 
 export function defaultSettings(): Settings {
   const reduce = typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
-  return { textSize: 1, reduceMotion: !!reduce, sound: false, volume: 0.5, lang: 'en', players: ['', ''], hintLevel: 'classic' };
+  return { textSize: 1, reduceMotion: !!reduce, sound: false, volume: 0.5, lang: detectLocale(), players: ['', ''], hintLevel: 'classic' };
 }
 
 export function loadSettings(): Settings {

@@ -24,7 +24,7 @@ export function Help({ nav }: { nav: HubNav }) {
           return (
             <section key={tg.id} className="panel" aria-label={label}>
               <h2 style={{ fontSize: '1.1rem' }}><Rich text={label} className="inline-rich" /></h2>
-              <ol className="stack" style={{ paddingLeft: '1.2rem', margin: '0.4rem 0' }}>
+              <ol className="stack" style={{ paddingInlineStart: '1.2rem', margin: '0.4rem 0' }}>
                 {tg.hints.slice(0, tier).map((h, i) => (
                   <li key={i}><strong>{t((['hintTier1', 'hintTier2', 'hintTier3'] as const)[i])}:</strong> <Rich text={h} className="inline-rich" /></li>
                 ))}
@@ -59,7 +59,7 @@ function describeAction(a: ActionInfo, g: ReturnType<typeof useGame>): string {
       return `${s.name} — “${s.topics.find((tp) => tp.id === x.topic)?.label}”`;
     }
     case 'present':
-      return `${idx.suspects.get(x.suspect)!.name} ← ${idx.evidence.get(x.evidence)!.name}`;
+      return `${idx.suspects.get(x.suspect)!.name} ${t('backArrow')} ${idx.evidence.get(x.evidence)!.name}`;
     case 'combo': {
       const c = idx.combos.get(x.combo)!;
       return `${idx.evidence.get(c.a)!.name} + ${idx.evidence.get(c.b)!.name}`;

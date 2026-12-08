@@ -1,5 +1,6 @@
 // UX screenshots of key screens for a case at phone and laptop sizes.
 // Usage: node qa/shots.mjs <caseId> [baseUrl]   (serve dist first, e.g. npx vite preview --port 4318)
+// Set SHOT_LANG=he to shoot the Hebrew version (files get a -he suffix).
 // Also prints layout problems per screen: horizontal overflow and visible controls under 44px.
 // Deep screens (checkpoint, chapter break, accusation, epilogue) come from a full playthrough:
 //   npx playwright test --config qa/ux.config.ts
@@ -7,6 +8,8 @@ import { chromium } from '@playwright/test';
 import { mkdirSync } from 'node:fs';
 
 const caseId = process.argv[2] || 'lantern-night';
+const lang = process.env.SHOT_LANG || '';
+const tag = lang ? `-${lang}` : '';
 const base = process.argv[3] || 'http://localhost:4318/';
 const sizes = [
   { name: 'm', width: 390, height: 844, mobile: true },
@@ -33,9 +36,9 @@ for (const s of sizes) {
     });
     if (r.length) console.log(`  [${s.name} ${n}]`, r.join(' | '));
   };
-  const shot = async (n) => { await p.waitForTimeout(350); await audit(n); await p.screenshot({ path: `qa/shots/${caseId}-${s.name}-${n}.png` }); };
+  const shot = async (n) => { await p.waitForTimeout(350); await audit(n); await p.screenshot({ path: `qa/shots/${caseId}${tag}-${s.name}-${n}.png` }); };
   await p.goto(base);
-  await p.evaluate(() => localStorage.clear());
+  await p.evaluate((l) => { localStorage.clear(); if (l) localStorage.setItem('cc.settings.v1', JSON.stringify({ lang: l })); }, lang);
   await p.reload();
   await shot('01-home');
   await p.getByTestId(`case-${caseId}`).click();
@@ -90,7 +93,7 @@ for (const s of sizes) {
   const hint = p.locator('[data-testid^="hint-"]').first();
   if (await hint.count()) { await hint.click(); await shot('13-hint-taken'); }
   // settings dialog
-  await p.getByRole('button', { name: 'Settings' }).first().click(); await shot('14-settings');
+  await p.locator('.topbar .icon-btn').first().click(); await shot('14-settings');
   await p.keyboard.press('Escape');
   console.log(s.name, 'console errors:', errs.length ? errs : 'none');
   await ctx.close();

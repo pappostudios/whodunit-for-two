@@ -17,9 +17,9 @@
   --ok: #8fd694;
   --bad: #ff9a8a;
   --focus: #9fd3ff;
-  --font-head: 'Cinzel', Georgia, serif;
-  --font-body: 'Lora', Georgia, serif;
-  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  --font-head: 'Cinzel', 'Suez One', Georgia, serif;
+  --font-body: 'Lora', 'Frank Ruhl Libre', Georgia, serif;
+  --font-mono: 'JetBrains Mono', 'Heebo', ui-monospace, monospace;
   --radius: 14px;
   --shadow: 0 8px 28px rgba(0, 0, 0, 0.35);
   --paper: #f4ecdc;
@@ -52,8 +52,8 @@
   --ok: #2f6b3a;
   --bad: #9b2b1e;
   --focus: #1f5fbf;
-  --font-head: 'Cinzel', Georgia, serif;
-  --font-body: 'Crimson Pro', Georgia, serif;
+  --font-head: 'Cinzel', 'Suez One', Georgia, serif;
+  --font-body: 'Crimson Pro', 'Frank Ruhl Libre', Georgia, serif;
   --radius: 6px;
   --shadow: 0 2px 0 rgba(90, 60, 30, 0.25), 0 10px 24px rgba(70, 45, 20, 0.18);
   --paper: #fbf3df;
@@ -86,8 +86,8 @@
   --ok: #9fd49a;
   --bad: #ff8f80;
   --focus: #8fd0ff;
-  --font-head: 'Limelight', Georgia, serif;
-  --font-body: 'Lora', Georgia, serif;
+  --font-head: 'Limelight', 'Bellefair', Georgia, serif;
+  --font-body: 'Lora', 'David Libre', Georgia, serif;
   --radius: 2px;
   --shadow: 0 0 0 1px rgba(217, 180, 90, 0.25), 0 12px 30px rgba(0, 0, 0, 0.5);
   --paper: #efe6d2;
@@ -123,8 +123,8 @@
   --ok: #8ef0b0;
   --bad: #ff9fb0;
   --focus: #ffe36e;
-  --font-head: 'Orbitron', system-ui, sans-serif;
-  --font-body: 'Space Grotesk', system-ui, sans-serif;
+  --font-head: 'Orbitron', 'Rubik', system-ui, sans-serif;
+  --font-body: 'Space Grotesk', 'Heebo', system-ui, sans-serif;
   --radius: 16px;
   --shadow: 0 0 0 1px rgba(126, 231, 255, 0.18), 0 10px 30px rgba(0, 0, 20, 0.5);
   --paper: #0b1a2a;
@@ -179,3 +179,13 @@
 [data-theme='scifi'] .modal-head { box-shadow: 0 1px 0 rgba(255, 143, 208, 0.35); }
 [data-theme='scifi'] .main > h1,
 [data-theme='scifi'] .story > h1 { text-shadow: 0 0 18px rgba(126, 231, 255, 0.35); }
+
+/* ---------- Hebrew (and any other RTL/non-Latin locale) ----------
+ * Hebrew glyphs come from the second family in each stack (see main.tsx for the @fontsource imports).
+ * Hebrew has no capitals, and letter-spacing breaks its letterforms, so headings drop both. */
+html[lang='he'] {
+  --head-transform: none;
+  --head-spacing: 0;
+  font-synthesis-weight: none;
+}
+html[lang='he'] body { line-height: 1.6; }

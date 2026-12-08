@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
-import { CASES } from '../cases';
+import { CASES, hasLang, metaIn } from '../cases';
 import { CaseArt } from '../art/CaseArt';
-import { t } from '../i18n';
+import { LOCALES, t } from '../i18n';
 import { deleteGame, formatDuration, listSaves } from '../store/save';
 import type { HintLevel } from '../engine/types';
 import { Logo, Ornament, TabIcons, useSettings } from './common';
@@ -11,7 +11,11 @@ import type { Route } from './App';
 export function Home({ onPlay }: { onPlay: (r: Route) => void }) {
   const { settings, setSettings } = useSettings();
   const showHidden = typeof location !== 'undefined' && location.search.includes('dev=1');
-  const cases = CASES.filter((c) => (showHidden || !c.meta.hidden) && c.meta.lang === settings.lang);
+  const lang = settings.lang;
+  const cases = CASES
+    .filter((c) => (showHidden || !c.meta.hidden) && hasLang(c, lang))
+    .map((c) => ({ ...c, meta: metaIn(c, lang) }));
+  const otherLang = Object.keys(LOCALES).find((l) => l !== lang) ?? 'en';
   const [p1, setP1] = useState(settings.players[0]);
   const [p2, setP2] = useState(settings.players[1]);
   const [level, setLevel] = useState<HintLevel>(settings.hintLevel);
@@ -39,6 +43,15 @@ export function Home({ onPlay }: { onPlay: (r: Route) => void }) {
   return (
     <main id="main" className="page">
       <div className="row end">
+        <button
+          className="btn ghost small lang-toggle"
+          data-testid="lang-toggle"
+          lang={otherLang}
+          title={t('switchLanguageLabel')}
+          onClick={() => setSettings({ lang: otherLang })}
+        >
+          {t('switchLanguage')}
+        </button>
         <button className="btn ghost icon-btn" aria-label={t('settings')} onClick={() => setShowSettings(true)}>
           {TabIcons.gear}
         </button>
@@ -54,7 +67,7 @@ export function Home({ onPlay }: { onPlay: (r: Route) => void }) {
         <section aria-labelledby="saves-h" className="stack" style={{ marginBottom: '1.5rem' }}>
           <h2 id="saves-h">{t('savedGames')}</h2>
           {inProgress.map((s) => {
-            const meta = CASES.find((c) => c.meta.id === s.caseId)!.meta;
+            const meta = metaIn(CASES.find((c) => c.meta.id === s.caseId)!, lang);
             return (
               <div key={s.caseId} className="panel flat row" style={{ justifyContent: 'space-between' }}>
                 <div>

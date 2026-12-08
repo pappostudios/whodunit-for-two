@@ -9,19 +9,23 @@ async function audit(page: Page, where: string) {
   return issues;
 }
 
-test('accessibility: home screen', async ({ page }) => {
+async function fresh(page: Page, lang: string) {
   await page.goto('/');
-  await page.evaluate(() => localStorage.clear());
+  await page.evaluate((l) => { localStorage.clear(); localStorage.setItem('cc.settings.v1', JSON.stringify({ lang: l })); }, lang);
   await page.reload();
-  await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
-  expect(await audit(page, 'home')).toEqual([]);
-});
+}
 
-for (const entry of CASES.filter((c) => !c.meta.hidden)) {
-  test(`accessibility: investigation screens of ${entry.meta.id}`, async ({ page }) => {
-    await page.goto('/');
-    await page.evaluate(() => localStorage.clear());
-    await page.reload();
+for (const lang of ['en', 'he']) {
+  test(`accessibility: home screen (${lang})`, async ({ page }) => {
+    await fresh(page, lang);
+    await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+    expect(await audit(page, 'home')).toEqual([]);
+  });
+}
+
+for (const entry of CASES.filter((c) => !c.meta.hidden)) for (const lang of ['en', ...Object.keys(entry.translations ?? {})]) {
+  test(`accessibility: investigation screens of ${entry.meta.id} (${lang})`, async ({ page }) => {
+    await fresh(page, lang);
     await page.getByTestId(`case-${entry.meta.id}`).click();
     await page.getByTestId('start').click();
     await page.locator('[data-testid="classes-ready"], [data-testid="skip-intro"]').first().waitFor();

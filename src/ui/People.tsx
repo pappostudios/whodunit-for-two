@@ -28,7 +28,7 @@ export function People({ nav }: { nav: HubNav }) {
                 <p><em>{x.role}</em></p>
                 <p>{x.tagline}</p>
               </div>
-              {fresh && state.hintLevel !== 'brainy' && <span className="badge" style={{ position: 'absolute', top: 6, right: 6 }}>?</span>}
+              {fresh && state.hintLevel !== 'brainy' && <span className="badge" style={{ position: 'absolute', top: 6, insetInlineEnd: 6 }}>?</span>}
             </button>
           );
         })}
@@ -105,7 +105,7 @@ function SuspectView({ s, nav }: { s: Suspect; nav: HubNav }) {
   return (
     <>
       <div className="row" style={{ marginBottom: '0.6rem' }}>
-        <button className="btn small" onClick={() => nav.go('suspects', { suspect: null })}>← {t('back')}</button>
+        <button className="btn small" onClick={() => nav.go('suspects', { suspect: null })}>{t('backArrow')} {t('back')}</button>
       </div>
       <div className="suspect-head">
         <Portrait spec={s.portrait} size={132} label={s.name} />

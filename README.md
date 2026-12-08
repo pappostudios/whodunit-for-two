@@ -31,6 +31,7 @@ Each case has three chapters, a cast of suspects, 25–35 pieces of evidence, do
 - Three-tier hints, chapter checkpoints, an epilogue that shows which clues you found and missed, stats and a duo rank.
 - The fantasy case adds party classes (Rogue, Cleric, Bard, Wizard, Ranger) with once-per-chapter abilities and d20 checks for bonus flavor (dice never block a required clue).
 - Each theme has its own look, hand-made SVG art and optional ambient sound (off by default).
+- English and Hebrew (full right-to-left layout and Hebrew fonts); switch with one tap on the home screen.
 - Adjustable text size, reduced motion, keyboard and screen-reader support.
 
 ## Development
@@ -49,6 +50,6 @@ Stack: Vite, TypeScript (strict), React, Vitest, Playwright. Fonts are self-host
 
 **Adding a case:** see [CASE_FORMAT.md](CASE_FORMAT.md). Cases are plain TypeScript data; `npm run validate` tells you whether yours is fair and solvable.
 
-**Adding a language:** copy `src/i18n/en.ts`, translate the strings and register it in `src/i18n/index.ts`.
+**Languages:** English and Hebrew (עברית, fully right-to-left). The UI strings live in `src/i18n/`, case translations in `src/cases/<folder>/he/`. To add a language, see "Translations" in [CASE_FORMAT.md](CASE_FORMAT.md).
 
 > Spoiler warning for contributors: `_author/` holds the solutions. Don't open it if you want to play.

@@ -12,9 +12,9 @@ export function watchErrors(page: Page) {
   return errors;
 }
 
-export async function startCase(page: Page, def: CaseDef, names: [string, string] = ['Robin', 'Sam']) {
+export async function startCase(page: Page, def: CaseDef, names: [string, string] = ['Robin', 'Sam'], lang = 'en') {
   await page.goto('/?dev=1');
-  await page.evaluate(() => localStorage.clear());
+  await page.evaluate((l) => { localStorage.clear(); localStorage.setItem('cc.settings.v1', JSON.stringify({ lang: l })); }, lang);
   await page.goto('/?dev=1');
   await page.getByTestId(`case-${def.id}`).click();
   await page.getByTestId('p1').fill(names[0]);
@@ -77,7 +77,7 @@ export async function perform(page: Page, def: CaseDef, info: ActionInfo) {
       const p = idx.puzzles.get(a.puzzle)!;
       await page.getByTestId('tab-evidence').click();
       await page.getByTestId(`ev-${idx.puzzleHolder.get(p.id)}`).click();
-      await page.getByTestId('code-input').fill(p.answers[0]);
+      await page.getByTestId('code-input').fill(p.answers[p.answers.length - 1]);
       await page.getByTestId('code-submit').click();
       await closeModal(page);
       break;

@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { setLocale } from '../i18n';
+import { getLocale, setLocale, t } from '../i18n';
 import { loadSettings, saveSettings, type Settings } from '../store/settings';
 import type { ClassId, HintLevel } from '../engine/types';
 import { SettingsCtx } from './common';
@@ -14,6 +14,8 @@ export type Route =
 export function App() {
   const [settings, setS] = useState<Settings>(() => loadSettings());
   const [route, setRoute] = useState<Route>({ screen: 'home' });
+  // Set the language before rendering, so the first paint is already in the right language and direction.
+  if (getLocale().code !== settings.lang) setLocale(settings.lang);
 
   const setSettings = useCallback((p: Partial<Settings>) => {
     setS((prev) => {
@@ -27,8 +29,7 @@ export function App() {
     const html = document.documentElement;
     html.dataset.text = String(settings.textSize);
     html.dataset.motion = settings.reduceMotion ? 'reduce' : 'full';
-    setLocale(settings.lang);
-  }, [settings.textSize, settings.reduceMotion, settings.lang]);
+  }, [settings.textSize, settings.reduceMotion]);
 
   useEffect(() => {
     if (!settings.sound) stopAmbience();
@@ -43,7 +44,7 @@ export function App() {
 
   return (
     <SettingsCtx.Provider value={api}>
-      <a className="skip-link btn" href="#main">{'Skip to content'}</a>
+      <a className="skip-link btn" href="#main">{t('skipToContent')}</a>
       {route.screen === 'home' ? (
         <Home onPlay={(r) => setRoute(r)} />
       ) : (

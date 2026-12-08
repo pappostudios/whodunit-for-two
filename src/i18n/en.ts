@@ -204,6 +204,23 @@ const en = {
   points: '{n} pts',
   victim: 'Victim',
   skipToContent: 'Skip to content',
+  backArrow: '←',
+  investigationNav: 'Investigation',
+  switchLanguage: 'עברית',
+  switchLanguageLabel: 'החלפה לעברית',
+  // d20 skill names (fantasy). Keys are 'skill' + the skill name without spaces.
+  skillPerception: 'Perception',
+  skillInvestigation: 'Investigation',
+  skillArcana: 'Arcana',
+  skillInsight: 'Insight',
+  skillPersuasion: 'Persuasion',
+  skillSurvival: 'Survival',
+  skillReligion: 'Religion',
+  skillMedicine: 'Medicine',
+  skillSleightofHand: 'Sleight of Hand',
+  skillStealth: 'Stealth',
+  skillPerformance: 'Performance',
+  skillHistory: 'History',
 };
 
 export type Strings = typeof en;

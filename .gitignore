@@ -11,3 +11,4 @@ qa/dist-pt
 
 # Case bibles (solutions): kept locally, never pushed
 _author/
+qa/i18n

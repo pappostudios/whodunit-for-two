@@ -90,7 +90,7 @@ export function Hub() {
         <button className="btn ghost icon-btn" aria-label={t('saveQuit')} data-testid="exit" onClick={exit}>{TabIcons.home}</button>
       </header>
 
-      <nav className="tabbar" aria-label="Investigation">
+      <nav className="tabbar" aria-label={t('investigationNav')}>
         {tabs.map((x) => (
           <button
             key={x.id}
