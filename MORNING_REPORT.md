@@ -8,7 +8,7 @@ npm ci && npm run play
 
 It builds the game, serves it on your Wi‑Fi and prints the address. Open that address on the phone, tablet or laptop you'll share (or on both phones). After the first visit it works offline and can be installed with "Add to Home Screen".
 
-**Not deployed:** no hosting tool was signed in on this machine, so nothing went online. `dist.zip` is ready: drag the unzipped `dist` folder onto Netlify Drop (steps in [DEPLOY.md](DEPLOY.md)) for a public link in about a minute.
+**Live:** https://pappostudios.github.io/whodunit-for-two/ (GitHub Pages; every push to `main` redeploys it, see [DEPLOY.md](DEPLOY.md)).
 
 ## What's in the box
 
