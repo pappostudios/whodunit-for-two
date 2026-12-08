@@ -13,6 +13,15 @@ The game is a fully static site (no backend, no API keys). Any static host works
 
 Upload the contents of `dist/` to GitHub Pages, Cloudflare Pages, Vercel, Surge or a plain web server. The build uses relative paths (`base: './'`), so it works from a subfolder too. Serve over HTTPS so the offline service worker can install.
 
+### GitHub Pages (automatic)
+
+The repo includes `.github/workflows/pages.yml`. Every push to `main` checks the cases, runs the unit tests, builds and publishes the site.
+
+1. Push the repo to GitHub. On a free account the repo must be public for Pages.
+2. On GitHub, open **Settings → Pages** and set **Source** to **GitHub Actions** (one time only).
+3. Open the **Actions** tab and re-run the "Deploy to GitHub Pages" workflow, or just push again.
+4. The game is live at `https://<your-user>.github.io/<repo-name>/`.
+
 ## Option C: your own Wi-Fi, no internet needed
 
 ```
