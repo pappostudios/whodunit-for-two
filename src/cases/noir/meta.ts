@@ -5,7 +5,7 @@ export const meta: CaseMeta = {
   lang: 'en',
   theme: 'noir',
   title: 'Moonlight on the Meridian',
-  tagline: 'A sleeper train, a stolen song, and ten minutes of perfect music.',
+  tagline: 'A sleeper train, a rainy night, and a famous man who never reached the seaside.',
   duration: 60,
   difficulty: 2,
   blurb:

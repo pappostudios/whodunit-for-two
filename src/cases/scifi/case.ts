@@ -13,7 +13,7 @@ const halcyonAurora: CaseDef = {
   victim: {
     name: 'Director Calla Voss',
     description:
-      'Director of Halcyon Ring for twelve years: brisk, brilliant, secretly soft-hearted, and devoted to one pot of smoked tea every Aurora Hour. Found in her tea nook at 22:30, after she failed to appear for her festival speech. She went peacefully in the end, wrapped in her favourite blanket, with the aurora outside her window.',
+      'Director of Halcyon Ring for twelve years: brisk, brilliant, secretly soft-hearted, and devoted to one pot of smoked tea every Aurora Hour. Found in her tea nook at 22:30, after she failed to appear for her festival speech. Someone has wrapped her in her favourite blanket, with the aurora outside her window. She wasn’t alone for long.',
   },
   intro: [
     'Halcyon Ring is the cosiest station in the outer system: forty people, eighty-one kettles, a garden under glass and a tea house with mismatched armchairs, all spinning gently around the striped gas giant **Teodora**.\n\n{p1} and {p2} came here for a quiet anniversary: thick socks, hot tea, and tonight’s **Aurora Hour**, when the station drifts through Teodora’s magnetic field and the whole sky lights up — violet, then green, then gold.',
@@ -89,7 +89,7 @@ const halcyonAurora: CaseDef = {
           default: 'Line up the brewing, the door log and the drinking.',
         },
         hints: ['Voss brewed a fresh pot at 21:30 and drank at 21:45. Was the pollen in the leaves, or added to the pot?', 'Under the UV lamp the tin is clean and the pot glows. So it went in between 21:30 and 21:45. What does the door log say happened in those fifteen minutes?', 'At 21:40 Voss herself let in a VISITOR pass, who left at 21:44 — the only person in her office while the tea steeped.'],
-        success: '“21:40,” says Marshal Rhee. “She opened the door herself — so she knew them, and she wasn’t afraid of them. Four minutes later they were gone, and one minute after that she poured.” A long pause. “Only two VISITOR passes on that station, deputies. Juno was live to four hundred people. Which leaves…”',
+        success: '“21:40,” says Marshal Rhee. “She opened the door herself — so she knew them, and she wasn’t afraid of them. Four minutes later they were gone, and one minute after that she poured.” A long pause. “Only two VISITOR passes on that station, deputies. Find out where both of them were at 21:40.”',
       },
       outro:
         'The small, silly secrets are out: an unauthorised vent, a kitten named Bolt, a medpen lost at cards, a drone flown where it shouldn’t be. None of them killed Calla Voss.\n\nAnd the big one: the Director wasn’t selling Halcyon Ring at all. She was going to **cancel** the sale, on stage, at 22:30.\n\nTwo VISITOR passes. Juno was live on camera in the dome. The dud pen came out of a Corvane first-aid kit.\n\nTheo Lindqvist sips his tea in the corner of the Tea House, perfectly calm. “I was on the deck,” he says, to anyone who’ll listen. “I have the *photo*.”\n\nMarshal Rhee opens the Observation Deck — and signs a warrant for Cabin 9.',
@@ -102,7 +102,7 @@ const halcyonAurora: CaseDef = {
       n: 3,
       title: 'The Colour of the Sky',
       intro:
-        'Everything points one way, except one thing: a selfie, stamped **21:50**, on the Observation Deck, ten minutes after someone left the Director’s office.\n\nGet a proper look at that photo. Search Cabin 9. Work out what time it *really* was — then make your accusation to Marshal Rhee: culprit, method and motive.',
+        'Everything points one way, except one thing: a selfie, stamped **21:50**, on the Observation Deck, ten minutes after someone walked into the Director’s office.\n\nGet a proper look at that photo. Search Cabin 9. Work out what time it *really* was — then make your accusation to Marshal Rhee: culprit, method and motive.',
       objectives: [
         { id: 'o3-photo', label: 'Get a proper look at Theo’s selfie', requires: 'theo-photo', hints: ['Theo said he posted his selfie somewhere public.', 'The Observation Deck has a photo wall.', 'Search the photo wall on the Observation Deck.'] },
         { id: 'o3-time', label: 'Work out when the selfie was really taken', requires: { any: ['f-photo-violet', 'f-photo-gardentime'] }, hints: ['Two things in that photo don’t care what Theo says: the colour of the sky, and the clock that stamped it.', 'Compare the photo with the Aurora Hour programme — or with the Garden Time sign (PIP can help with the clock, too).', 'Combine the selfie with the programme (violet = 21:00–21:20), or with the Garden Time sign (21:50 GT − 40 min = 21:10 ST).'] },
@@ -111,7 +111,7 @@ const halcyonAurora: CaseDef = {
       ],
       talk: [
         'Before you accuse: take turns telling the story of the night, start to finish, in under a minute each. Where do your versions differ?',
-        'Whatever happens next — you solved a murder with a cup of tea and a sky. High five. Then maybe a real cup of tea.',
+        'Whatever you decide, decide it together. Then maybe a real cup of tea.',
       ],
     },
   ],
@@ -127,7 +127,7 @@ const halcyonAurora: CaseDef = {
     { id: 'c-photo-programme', a: 'theo-photo', b: 'aurora-programme', title: 'The wrong colour', text: 'The programme is very clear: **violet from 21:00 to 21:20**, green until 22:00, gold until 22:30. At 21:50 the sky was green. The sky in Theo’s selfie is unmistakably **violet**.\n\nThat photo was taken before twenty past nine — whatever its timestamp says.', grants: ['f-photo-violet'] },
     { id: 'c-photo-sign', a: 'theo-photo', b: 'garden-sign', title: 'Garden Time', text: 'Clock source: **GARDEN-NET**. Theo’s tablet joined the garden network on his tour and never re-synced. The sign says Garden Time runs **40 minutes ahead**.\n\n21:50 GT − 40 minutes = **21:10 Station Time**. Right in the middle of the violet.', grants: ['f-photo-gardentime'] },
     { id: 'c-inventory-sign', a: 'garden-inventory', b: 'garden-sign', title: 'Counting in Station Time', text: 'Take forty minutes off every entry: twelve pods at 20:20 ST, Theo leaning over the fence at 20:40, **eleven** pods at 20:55. The pod vanished during his tour.', grants: ['f-pod-missing'] },
-    { id: 'c-gardendoor-sign', a: 'garden-door-log', b: 'garden-sign', title: 'The dome’s door, in Station Time', text: 'Subtract forty minutes: Ines and Theo in at 20:30, Theo out at 20:50, Juno in at **21:25**, and nobody out again until Ines and Juno leave together at **22:10**. Neither of them could have been anywhere near the Director’s office at 21:40.', grants: ['f-garden-door'] },
+    { id: 'c-gardendoor-sign', a: 'garden-door-log', b: 'garden-sign', title: 'The dome’s door, in Station Time', text: 'Subtract forty minutes: Theo in at 20:30 (met at the door by Ines), Theo out at 20:50, Juno in at **21:25**, and nobody out again until Ines and Juno leave together at **22:10**. Neither of them could have been anywhere near the Director’s office at 21:40.', grants: ['f-garden-door'] },
     { id: 'c-kit-pen', a: 'firstaid-kit', b: 'dud-pen', title: 'An empty slot', text: 'The dud pen slides into the empty foam slot of the Corvane kit as if it had never left. The label beneath it reads **TR-0912**.', grants: ['f-kit-match'] },
     { id: 'c-recycler-file', a: 'recycler-note', b: 'medical-file', title: 'Her real pen', text: 'MP-4471: the medical file says that is the Director’s own prescribed medpen — the one that should have been in her desk cradle. At **21:47**, two minutes after she drank, somebody tried to recycle it in **Cabin 9**.', grants: ['f-real-pen'] },
   ],
@@ -136,10 +136,10 @@ const halcyonAurora: CaseDef = {
       id: 'p-terminal',
       title: 'The Director’s passcode',
       prompt: 'PASSCODE? Hint, in Voss’s words: *What I drink, then the year I came home.* (Letters then numbers; spaces don’t matter.)',
-      answers: ['EMBERLEAF2287', '2287EMBERLEAF'],
+      answers: ['EMBERLEAF2287', '2287EMBERLEAF', 'EMBERLEAFTEA2287'],
       input: 'text',
       grants: ['f-speech-cancel'],
-      success: 'The terminal chimes — a soft, warm little sound, the kind the Director would have chosen. At the top of her files, opened at 21:29 tonight: **Aurora Speech, Draft 4**.',
+      success: 'The terminal chimes — a soft, warm little sound, the kind the Director would have chosen. At the top of her files, last saved at 20:47 tonight: **Aurora Speech, Draft 4**.',
       failure: 'ACCESS DENIED. PIP winces. “It’s fine. It’s fine! Try thinking like her. Something she drank. A year.”',
       hints: ['“What I drink”: the tea she drank every Aurora Hour. “The year I came home”: when she arrived to take command.', 'The tea is on the tin in her nook (and the Tea House menu). The year is on the brass plaque by her window — PIP knows it too.', 'Emberleaf, then 2287: EMBERLEAF2287.'],
     },
@@ -175,12 +175,12 @@ const halcyonAurora: CaseDef = {
     ],
     solution: { culprit: 'theo', method: 'm-pollen', motive: 'mo-sale' },
     wrongCulprit: {
-      ines: '“Ines was on four hundred screens from 21:30 to 22:05,” says the Marshal, “and the dome door says nobody left until 22:10. Her starbloom was used, yes — by someone who took a pod on a tour.”',
-      sol: '“Sol was lecturing Kit about heat exchangers from 21:35 to 21:58,” the Marshal says, “and his missing pen is blue and sealed in Mars’s locker. The dud is grey. Whose kit did it come from?”',
+      ines: '“Ines was on four hundred screens from 21:30 to 22:05,” says the Marshal, “and the dome door says nobody left until 22:10. Her starbloom was used, yes. Find out who was near it.”',
+      sol: '“Sol was lecturing Kit about heat exchangers from 21:35 to 21:58,” the Marshal says, “and his missing pen is blue and sealed in Mars’s locker. The dud is grey. Where did the dud come from?”',
       kit: '“Kit left that vent at half past nine with a burnt hand and sat in Sol’s chair until two minutes to ten,” says the Marshal. “And Calla opened her door at 21:40 to a VISITOR pass. Kit doesn’t have one.”',
       mars: '“Mars was in Docking Bay 2 from 21:32 to 21:58, thumbprint and all, collecting a kitten,” says the Marshal. “Those cameras went off for Bolt, not for murder.”',
-      juno: '“Juno was live from the dome from 21:30 to 22:05, and her pass never left it,” the Marshal says. “Somebody *else’s* visitor pass opened that door.”',
-      default: 'The Marshal shakes her head. “Not that one. Who carried a VISITOR pass — and whose alibi rests on a clock?”',
+      juno: '“Juno was live from the dome from 21:30 to 22:05, and her pass never left it,” the Marshal says. “Look again at the door log.”',
+      default: 'The Marshal shakes her head. “Not that one. Go back to the door log, and check every alibi as carefully as you checked the tea.”',
     },
     wrongMethod: {
       'm-chem': '“Sol found pollen in that pot, not chemicals,” says the Marshal. “Golden and spiky. And don’t forget the pen in her hand.”',
@@ -268,7 +268,7 @@ const halcyonAurora: CaseDef = {
     { id: 'rh-photo', description: 'Theo’s selfie stamped 21:50 seems to place him on the deck', resolvedBy: ['f-photo-violet', 'f-photo-gardentime'] },
   ],
   truth: [
-    { t: 1170, end: 1185, who: ['theo'], where: 'quarters', what: 'Gerrit’s messages: Voss has the survey; “fix it”' },
+    { t: 1192, end: 1201, who: ['theo'], where: 'quarters', what: 'Gerrit’s messages: Voss has the survey; “fix it”' },
     { t: 1198, end: 1250, who: ['voss'], where: 'office', what: 'Voss works in her office' },
     { t: 1230, end: 1250, who: ['theo', 'ines'], where: 'garden', what: 'Garden tour; tablet joins GARDEN-NET; Theo pockets a starbloom pod' },
     { t: 1250, end: 1330, who: ['ines'], where: 'garden', what: 'Ines in the dome; pollination stream from 21:30' },

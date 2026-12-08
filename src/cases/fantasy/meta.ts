@@ -5,7 +5,7 @@ export const meta: CaseMeta = {
   lang: 'en',
   theme: 'fantasy',
   title: 'Murder on Lantern Night',
-  tagline: 'A festival inn, a snowed-in village, and one lantern that never flew.',
+  tagline: 'A festival inn, a snowed-in village, and a thousand lanterns over the snow.',
   duration: 60,
   difficulty: 2,
   blurb:

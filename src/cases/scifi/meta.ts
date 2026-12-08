@@ -5,7 +5,7 @@ export const meta: CaseMeta = {
   lang: 'en',
   theme: 'scifi',
   title: 'Aurora Hour on Halcyon Ring',
-  tagline: 'A tiny space station, a tea-time tragedy, and a selfie that lies.',
+  tagline: 'A tiny space station, a tea-time tragedy, and a sky that keeps perfect time.',
   duration: 60,
   difficulty: 2,
   blurb:

@@ -15,9 +15,9 @@ npm run play
 
 | Theme | Title | Tagline | Length |
 |---|---|---|---|
-| High fantasy | **Murder on Lantern Night** | A festival inn, a snowed-in village, and one lantern that never flew. | ~60 min |
-| 1920s noir | **Moonlight on the Meridian** | A sleeper train, a stolen song, and ten minutes of perfect music. | ~60 min |
-| Cozy sci-fi | **Aurora Hour on Halcyon Ring** | A tiny space station, a tea-time tragedy, and a selfie that lies. | ~60 min |
+| High fantasy | **Murder on Lantern Night** | A festival inn, a snowed-in village, and a thousand lanterns over the snow. | ~60 min |
+| 1920s noir | **Moonlight on the Meridian** | A sleeper train, a rainy night, and a famous man who never reached the seaside. | ~60 min |
+| Cozy sci-fi | **Aurora Hour on Halcyon Ring** | A tiny space station, a tea-time tragedy, and a sky that keeps perfect time. | ~60 min |
 
 Each case has three chapters, a cast of suspects, 25–35 pieces of evidence, documents to read, items to combine, codes to crack and a final accusation (who, how and why). Wrong accusations get an in-character nudge, never the answer, and you can try as often as you like. Progress saves automatically.
 

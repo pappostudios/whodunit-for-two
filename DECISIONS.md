@@ -13,3 +13,5 @@
 11. No netlify/vercel/gh CLI is installed → deploy path is DEPLOY.md + dist.zip.
 12. **App name:** renamed from a working title that echoed a trademarked board game to **Whodunit for Two** (generic, original).
 13. **Case authoring:** noir and sci-fi case data were drafted by authoring subagents from my bibles in `_author/`, each restricted to its own case folder, then reviewed and validated by me.
+14. **Taglines** of all three cases were rewritten after adversarial review: the originals hinted at the solution.
+15. **Accusation feedback** still names the first wrong part (who → how → why). A reviewer noted this allows cycling through options; kept deliberately for a relaxed date-night feel, since each wrong accusation costs 60 points and the rank reflects it.

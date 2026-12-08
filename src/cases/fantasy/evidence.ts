@@ -48,7 +48,7 @@ export const evidence: Evidence[] = [
     icon: 'seal',
     short: 'Three crescent moons.',
     description:
-      'A heavy gold signet on Corvin’s right hand. Its seal shows **three crescent moons** in a row above a lark. Sela says he pressed it into every letter he sent — and he sent a lot of letters.',
+      'A heavy gold signet on Corvin’s right hand. Its seal shows **three crescent moons** in a row above a lark. By the look of the wax on his desk, he pressed it into every letter he sent — and he sent a lot of letters.',
   },
   {
     id: 'compendium',
@@ -110,7 +110,7 @@ export const evidence: Evidence[] = [
     document: {
       style: 'letter',
       body:
-        '…beg you, Master Ashgrove, I have nothing left to give. The **bell fund** is…\n…cannot be made good before the **Abbess** comes at the **Thaw**…\n…a little more time, in the Mother’s name…\n…your humble and hiccuping serv…',
+        '…beg you, Master Ashgrove, I have nothing left to give. The **bell fund** is…\n…cannot be made good before the **Abbess** comes at the **Thaw**…\n…a little more time, in the Mother’s name…\n…your humble serv…',
     },
   },
   {

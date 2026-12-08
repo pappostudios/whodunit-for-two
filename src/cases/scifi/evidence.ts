@@ -152,7 +152,7 @@ export const evidence: Evidence[] = [
       'The Director’s desk terminal. With Marshal Rhee’s authority PIP has woken it up, but it still wants a passcode. Under the prompt, in Voss’s own words, is her passcode hint:\n\n*What I drink, then the year I came home.*',
     puzzle: 'p-terminal',
     revealed: {
-      description: 'The terminal unlocks. Most of it is spreadsheets about air filters. But the file at the top of the stack, opened at 21:29 tonight, is her speech.',
+      description: 'The terminal unlocks. Most of it is spreadsheets about air filters. But the file at the top of the stack, last saved at 20:47 tonight, is her speech.',
       document: {
         style: 'letter',
         title: 'Aurora Speech — DRAFT 4 (do NOT let Kit add jokes)',
@@ -235,7 +235,7 @@ export const evidence: Evidence[] = [
       style: 'log',
       title: 'GARDEN DOME AIRLOCK — door log (Garden Time, ST +0:40)',
       body:
-        '21:10 GT IN — I. Morrow, T. Lindqvist (guest tour)\n21:30 GT OUT — T. Lindqvist\n22:05 GT IN — J. Adeyemi (guest)\n*(no further entries or exits)*\n22:50 GT OUT — I. Morrow, J. Adeyemi',
+        '21:10 GT IN — T. Lindqvist (guest tour, met at door by I. Morrow)\n21:30 GT OUT — T. Lindqvist\n22:05 GT IN — J. Adeyemi (guest)\n*(no further entries or exits)*\n22:50 GT OUT — I. Morrow, J. Adeyemi',
     },
   },
   {
@@ -286,7 +286,7 @@ export const evidence: Evidence[] = [
       style: 'ledger',
       title: 'MEDPENS — station issue (MP series, blue)',
       body:
-        'Received this quarter: 24\nIn cabinet: 23\nIssued to patients: MP-4471 (Director Voss — desk cradle)\n\n*(very small:)* MP-2209 — wagered and LOST to M. Quintero at Thursday cards. Still sealed. DO NOT tell the Director. I will win it back. — S.F.',
+        'Received this quarter: 24\nIn cabinet: 23\nIssued to patients (standing, not counted above): MP-4471 (Director Voss — desk cradle)\n\n*(very small:)* MP-2209 — wagered and LOST to M. Quintero at Thursday cards. Still sealed. DO NOT tell the Director. I will win it back. — S.F.',
     },
   },
   {
@@ -354,7 +354,7 @@ export const evidence: Evidence[] = [
       style: 'card',
       title: 'Deck Photo Wall — “Front row for the aurora!”',
       body:
-        '**Timestamp:** 21:50\n**Device:** Corvane field tablet (T. Lindqvist)\n**Clock source:** GARDEN-NET *(last synced 21:15)*\n**Location:** Observation Deck, Halcyon Ring\n**Caption:** Front row for the aurora! #HalcyonGlow',
+        '**Timestamp:** 21:50\n**Device:** Corvane field tablet (T. Lindqvist)\n**Clock source:** GARDEN-NET *(joined 21:15 GT — never re-synced to Station Time)*\n**Location:** Observation Deck, Halcyon Ring\n**Caption:** Front row for the aurora! #HalcyonGlow',
     },
   },
   {

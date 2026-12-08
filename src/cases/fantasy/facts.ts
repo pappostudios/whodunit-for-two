@@ -5,7 +5,7 @@ import type { Contradiction, Fact } from '../../engine/types';
 
 export const facts: Fact[] = [
   /* ---------- Chapter 1 ---------- */
-  { id: 'f-reeve-account', kind: 'story', text: 'Reeve Odalys Fenn: the bell rang at one. Brother Tamsin was in the Rookery doorway, white as milk, pointing at Captain Vane’s dagger in Corvin’s chest. The road is snowed in; the Duke’s inquisitor arrives at dawn and hangs whoever looks guiltiest.' },
+  { id: 'f-reeve-account', kind: 'story', text: 'Reeve Odalys Fenn: the bell rang just before one. Brother Tamsin was in the Rookery doorway, white as milk, pointing at Captain Vane’s dagger in Corvin’s chest. The road is snowed in; the Duke’s inquisitor arrives at dawn and hangs whoever looks guiltiest.' },
   { id: 'f-alarm', kind: 'clue', text: 'Brother Tamsin raised the alarm at about two minutes to one (00:58). Corvin was dead in his armchair.', time: { start: 1498 }, place: 'rookery', who: ['tamsin'], about: ['tamsin'] },
   { id: 'f-little-blood', kind: 'clue', text: 'The stab wound barely bled. Corvin’s heart had already stopped when the dagger went in — the stabbing came *after* death.' },
   { id: 'f-blue-lips', kind: 'clue', text: 'Corvin’s lips and fingertips are tinged blue-grey. He looks as if he simply nodded off in his chair.' },
@@ -15,7 +15,7 @@ export const facts: Fact[] = [
   { id: 'f-gwc-basin', kind: 'clue', text: 'The blue-grey basin water matches Grey Widow’s-cap: someone rinsed a poisoned cup in the washbasin.' },
   { id: 'f-gwc-sela', kind: 'clue', text: 'Sela tests the decanter with a drop of lye: it turns slate-grey. “Grey Widow’s-cap. A *lot* of it.”', about: ['sela'] },
   { id: 'f-ritual', kind: 'clue', text: 'Every Lantern Night, after the release, Corvin drinks one glass of plum cordial alone in his room to toast his late wife. Everyone at the inn knew the ritual.' },
-  { id: 'f-refill', kind: 'clue', text: 'Dagny refilled Corvin’s cordial decanter in the Rookery at 23:20 while he dressed. He tasted it in front of her: “Perfect.”', time: { start: 1400 }, place: 'rookery', who: ['dagny'], about: ['dagny'] },
+  { id: 'f-refill', kind: 'clue', text: 'Dagny refilled Corvin’s cordial decanter in the Rookery at 23:20 while he dressed. He tasted it in front of her (“Perfect”), stoppered it himself, and went down with her to the lantern handout.', time: { start: 1400 }, place: 'rookery', who: ['dagny'], about: ['dagny'] },
   { id: 'f-toast', kind: 'clue', text: 'At midnight on the roof, Corvin toasted: “To Dagny’s cordial — I tasted it at twenty past eleven and it was perfect — and to my nightcap, waiting downstairs!” Alive and well.', time: { start: 1440 }, place: 'roof' },
   { id: 'f-corvin-down', kind: 'clue', text: 'Corvin left the roof for his room at about 00:12.', time: { start: 1452 } },
   { id: 'f-thump', kind: 'clue', text: 'Lady Ysolde, in the room next to the Rookery, heard a heavy thump through the wall at about 00:25.', time: { start: 1465 }, place: 'ysolde-room', who: ['ysolde'], about: ['ysolde'] },

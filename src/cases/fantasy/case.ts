@@ -18,9 +18,9 @@ const lanternNight: CaseDef = {
       'The vale’s most celebrated alchemist, maker of the famous plum cordial — and, it turns out, its most polite blackmailer. Found dead in his armchair in the Rookery shortly before one in the morning, a dagger in his chest.',
   },
   intro: [
-    'Snow is falling on Briarwick for the first time this winter, which means one thing: **Lantern Night**. Every soul in the village crowds the roof of the *Lantern & Lark* inn at midnight to send a paper lantern up into the dark with a wish inside it.\n\n{p1} and {p2} arrived this afternoon, mud to the knees from the mountain road, hoping for a hot bath, a warm bed, and possibly some light hand-holding under the lanterns.',
-    'The feast was magnificent. The lanterns were beautiful. {p1} wrote something in theirs that {p2} wasn’t allowed to read. {p2} wrote something in theirs that made {p1} go pink.\n\nThen, just before one in the morning, the inn’s bell began to ring — and did not stop.',
-    'Master **Corvin Ashgrove**, alchemist, is dead in his room: slumped in his armchair with a soldier’s dagger in his chest.\n\nThe road is snowed in. Nobody has left the inn. And at dawn the Duke’s inquisitor will ride in — a man famous for solving every case before breakfast, usually by hanging whoever looks guiltiest.',
+    'Snow is falling on Briarwick for the first time this winter, which means one thing: **Lantern Night**. At midnight every guest of the *Lantern & Lark* climbs to the inn’s roof to send a paper lantern up into the dark with a wish inside it, while the whole village sends up its own from the snowy yard below.\n\n{p1} and {p2} arrived this afternoon, mud to the knees from the mountain road, hoping for a hot bath, a warm bed, and possibly some light hand-holding under the lanterns.',
+    'The feast was magnificent. The lanterns were beautiful: {p1} and {p2}, still muddy, sent theirs up from the yard with the villagers. {p1} wrote something in theirs that {p2} wasn’t allowed to read. {p2} wrote something in theirs that made {p1} go pink.\n\nThen, just before one in the morning, the inn’s bell began to ring — and did not stop.',
+    'Master **Corvin Ashgrove**, alchemist, is dead in his room: slumped in his armchair with a soldier’s dagger in his chest.\n\nThe road is snowed in. Nobody has left Briarwick. And at dawn the Duke’s inquisitor will ride in — a man famous for solving every case before breakfast, usually by hanging whoever looks guiltiest.',
     '“You’re adventurers,” says **Reeve Odalys Fenn**, the town’s weary magistrate, pressing a lantern into your hands. “The real kind, I hope, not the kind who just hit things. Find me the truth before sunrise. Free cordial for life.”\n\n{p1} looks at {p2}. {p2} looks at {p1}. It was supposed to be a romantic getaway.\n\nIt still can be.',
   ],
   startKeys: [],
@@ -49,7 +49,7 @@ const lanternNight: CaseDef = {
         wrong: {
           stab: '“A stab to the heart and his shirt’s barely stained?” The Reeve shakes her head. “Look at the body again. Dead men don’t bleed.”',
           fall: '“There’s not a bump on his head,” says the Reeve. “Look at his lips — and at what he was drinking.”',
-          curse: '“Seven lanterns flew tonight and none of them killed anybody,” the Reeve sighs. “Think smaller. Think of a cup.”',
+          curse: '“Seven lanterns flew tonight and none of them killed anybody,” the Reeve sighs. “Lanterns don’t kill people. Look at the body, and at what he drank.”',
           default: 'Look again at the body, the decanter and the washbasin.',
         },
         hints: ['A stab to the heart should bleed a great deal. Did it?', 'Blue-grey lips, a grey sediment in the decanter, blue-grey water in the basin… what does the Compendium on his shelf say?', 'He was poisoned through his nightcap; the dagger went in after he died.'],
@@ -84,7 +84,7 @@ const lanternNight: CaseDef = {
         correct: 'away',
         wrong: {
           refill: '“He tasted it after she poured,” the Reeve reminds you, “and toasted it at midnight, hale as a horse. The Compendium says that stuff kills inside a quarter hour.”',
-          room: '“Would you let a poisoner into your room while you sat there?” the Reeve says. “When was the Rookery empty?”',
+          room: '“Then somebody would have been seen going in, and nobody was,” the Reeve says. “When was the Rookery empty?”',
           late: '“Ysolde heard him fall at twenty-five past twelve,” the Reeve says. “A dead man doesn’t drink at ten to one. Someone visited *after* — but not to poison.”',
           default: 'Line up the refill, the toast, the thump through the wall and when Corvin’s room stood empty.',
         },
@@ -102,7 +102,7 @@ const lanternNight: CaseDef = {
       n: 3,
       title: 'The Lantern That Never Flew',
       intro:
-        'Dawn is an hour away. Somebody in this inn slipped away while Corvin’s room stood empty, poisoned his nightcap, and built themselves a pretty alibi for the moment he died.\n\nFind the lantern that never flew. Find who wasn’t where they swore they were. Then make your accusation to the Reeve — culprit, method and motive.',
+        'Dawn is an hour away. Somebody in this inn slipped away while Corvin’s room stood empty, poisoned his nightcap, and made very sure to be seen when he died.\n\nFind the lantern that never flew. Find who wasn’t where they swore they were. Then make your accusation to the Reeve — culprit, method and motive.',
       objectives: [
         { id: 'o3-lantern', label: 'Find the lantern that never flew', requires: 'unlit-lantern', hints: ['Seven lanterns flew; one did not. Where could someone hide a lantern in a hurry?', 'Somewhere upstairs, near the Rookery, there is a place full of folded things.', 'Search behind the sheets in the linen closet (Upstairs Corridor).'] },
         { id: 'o3-missing', label: 'Pin down who was missing from the roof before midnight', requires: { any: ['f-reeve-privy', 'f-roll-unticked', 'f-roof-exposed'] }, hints: ['The Reeve said something was nagging her about a noise before the lanterns.', 'Ask the Reeve about anything odd before midnight — or combine the lantern roll with the lantern you found.', 'Combine the lantern roll with the crushed green lantern, or ask the Reeve “Did anything odd happen before midnight?”'] },
@@ -125,7 +125,7 @@ const lanternNight: CaseDef = {
     { id: 'c-poem', a: 'poem', b: 'songbook', title: 'Loopy S’s', text: 'Same ink, same extravagant looping S’s, same weakness for rhyming “swoon” with “moon”. The hayloft poem is Fenwick’s — written to Sela.', grants: ['f-poem-fenwick'] },
     { id: 'c-tonic', a: 'tonic', b: 'compendium', title: 'Wrong colour, wrong smell', text: 'The Compendium is clear: poppy-and-lavender is rose-pink, smells of flowers, and leaves no sediment. Lady Ysolde’s tonic is not what’s in Corvin’s decanter.', grants: ['f-tonic-pink'] },
     { id: 'c-roll', a: 'lantern-roll', b: 'unlit-lantern', title: 'Seven up, one down', text: 'Seven ticks on the roll. One name never ticked: **Br. Tamsin Hollowell**. And here is his lantern, never lit, crushed in a closet opposite the Rookery door.', grants: ['f-roll-unticked'] },
-    { id: 'c-letters', a: 'burned-letter', b: 'abbess-letter', title: 'The same worry', text: 'The bell fund. The Abbess. The Thaw. Both letters circle the same fear — and the burned one is signed off “your humble and hiccuping serv…”.', grants: ['f-letter-match'] },
+    { id: 'c-letters', a: 'burned-letter', b: 'abbess-letter', title: 'The same worry', text: 'The bell fund. The Abbess. The Thaw. Both letters circle the same fear — and both are written by someone who owes the bell fund and dreads the Abbess.', grants: ['f-letter-match'] },
   ],
   puzzles: [
     {
@@ -174,7 +174,7 @@ const lanternNight: CaseDef = {
       roderick: '“That’s exactly what the inquisitor would say,” the Reeve says. “But a dead man doesn’t bleed, that dagger lay on the feast table for anyone to take, and Vane was holding the lantern pole and then standing at my side. Look at who was *not* where they claimed.”',
       sela: '“Sela was at the brazier with every eye on her from twenty to twelve,” says the Reeve, “and the snow says she went down the outer stair to the stable after. Check the roof and the yard again.”',
       fenwick: '“That boy never stopped playing from twenty to twelve,” the Reeve groans, “and then he was in a hayloft with his bride. Look again at who was missing from the roof.”',
-      ysolde: '“Her ladyship painted her duck at the handout and held the ladder with Dagny until a quarter past,” says the Reeve. “Being rude isn’t a crime. Who was missing while the Rookery stood empty?”',
+      ysolde: '“Her ladyship painted her duck at the handout and held the ladder with Dagny until a quarter past, then went to bed — and Dagny heard her door shut and not a board creak after,” says the Reeve. “Being rude isn’t a crime. Who was missing while the Rookery stood empty?”',
       dagny: '“Corvin tasted her refill and toasted it at midnight,” says the Reeve, “and she ran the handout and the roof in front of all of us. Look for someone who slipped away.”',
       default: 'The Reeve shakes her head. “Not that one. Who could reach the decanter while the Rookery stood empty?”',
     },

@@ -27,7 +27,7 @@ export const suspects: Suspect[] = [
           'You two are the pair who solved that business on the cruise liner. Don’t look modest, it was in every feed. I’m two days out, and the supply shuttle docks in thirty hours. Once it does, half this station scatters.',
           'So: you’re my deputies. Unofficial, unpaid, extremely appreciated. Find out what happened to Calla Voss.',
           ['lead', 'You think it wasn’t an accident.'],
-          'I think a woman who carried a medpen for twelve years died holding one. That bothers me. PIP will open anything you need — within reason. Mine, not its.',
+          'I think a woman who kept a medpen within reach for twelve years died holding one. That bothers me. PIP will open anything you need — within reason. Mine, not its.',
         ],
         grants: ['f-rhee-brief'],
       },
@@ -207,11 +207,18 @@ export const suspects: Suspect[] = [
       { evidence: 'theo-photo', lines: ['What a lovely composition! The violet really brings out his teeth. The clock source line is odd, though — I don’t run that network. Ask me about the Garden Dome’s clock?'] },
       {
         evidence: 'dustin-log',
+        requires: 'chapter3',
         lines: [
           'DUSTIN only logs what he sees and smells. Orange overalls is Kit — always is. And the grey suit… there’s only one person aboard who wears a grey suit, and he arrived three days ago.',
           'Grey suit towards the office at 21:38. Away from it, fast, at 21:45. I’m going to need a little sit-down. I don’t have anything to sit on.',
         ],
         grants: ['f-dustin-suit'],
+      },
+      {
+        evidence: 'dustin-log',
+        lines: [
+          'DUSTIN only logs what he sees and smells. Orange overalls is Kit — always is. The grey suit… I would rather not guess at people by their tailoring, deputies. Not yet. Find out who was where at 21:40.',
+        ],
       },
       { evidence: 'dud-pen', lines: ['That isn’t one of our medpens. Ours are blue. That one is grey and sad.'] },
       { evidence: 'door-log', lines: ['21:30 her own card. 21:40 a VISITOR, admitted by her — so she was alive and opened the door. 21:44 the visitor left. Nobody else until me, at 22:30.'] },
@@ -732,7 +739,7 @@ export const suspects: Suspect[] = [
       {
         id: 'deck',
         label: 'Who did you see on the deck at the start?',
-        requires: 'chapter2',
+        requires: 'chapter3',
         lines: [
           'Theo! He was taking selfies the second it went purple — very good angles, I was jealous. Then at about quarter past nine he hurried off to the lift, the one that goes down to the cabins. I took the garden spoke.',
           'Next time I saw him was way after the stream, when the sky was gold. He was *very* loud by then. Toasting everyone.',

@@ -50,7 +50,7 @@ export const locations: Location[] = [
       {
         id: 'of-window',
         label: 'The window',
-        text: 'From the cushion in the nook, the window frames Teodora perfectly. Tonight the Director would have watched the aurora turn from violet to green while her tea steeped. The sky is dark now; the show ended at half past ten.',
+        text: 'From the cushion in the nook, the window frames Teodora perfectly. Tonight the Director would have watched the green ribbons ripple while her tea steeped. The sky is dark now; the show ended at half past ten.',
       },
       {
         id: 'of-terminal',

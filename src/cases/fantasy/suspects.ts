@@ -240,7 +240,7 @@ export const suspects: Suspect[] = [
     shrug: ['That is a thing. I am not sure why you are showing it to me.', 'Fascinating. Chemically inert. Next?'],
     silver: [
       'Master Corvin locked everything with the same number. The year he lost her. Ask Dagny; she knew Lirael too.',
-      'Ask the Reeve where she went at a quarter to twelve. She came back up the tower stair shaking snow off and muttering about ghosts.',
+      'Ask the Reeve where she went at a quarter to twelve. She came back up the tower stair red-faced and frowning, muttering about ghosts.',
       'Brother Tamsin married us. He is the kindest man in the vale. Please let it not be him.',
     ],
   },
@@ -329,7 +329,7 @@ export const suspects: Suspect[] = [
         id: 'heard',
         label: 'Did you hear anything next door?',
         lines: [
-          'These walls are made of gossip and old bread. I went up to bed at twenty past twelve. At about **twenty-five past** there was a heavy *thump* through the wall, as if someone had dropped a sack of flour. I assumed he’d had too much cordial.',
+          'These walls are made of gossip and old bread. Corvin stomped off the roof at about ten past twelve, and I went up to bed at twenty past. At about **twenty-five past** there was a heavy *thump* through the wall, as if someone had dropped a sack of flour. I assumed he’d had too much cordial.',
           'Then at about **ten to one** — water splashing, and a little gulping noise. I called out, “Who’s there?” Silence. A few minutes later that friar started ringing the bell like the world was ending.',
         ],
         grants: ['f-thump', 'f-splash', 'f-corvin-down'],
@@ -383,7 +383,7 @@ export const suspects: Suspect[] = [
         label: 'Tell us about tonight.',
         lines: [
           'Feast at nine, boar at ten, lanterns at half eleven, release at midnight. Same as every year. And every year Corvin goes down after the release and drinks one glass of plum cordial alone to his Lirael. Whole inn knows it.',
-          'I refilled his decanter myself at **twenty past eleven**, while he was dressing. He tasted it in front of me and said “perfect”. First nice thing he’s said to me in a decade.',
+          'I refilled his decanter myself at **twenty past eleven**, while he was dressing. He tasted it in front of me, said “perfect”, stoppered it himself, and walked me down to the handout on his arm at half eleven. First nice thing he’s done in a decade.',
         ],
         grants: ['f-ritual', 'f-refill'],
       },
@@ -418,6 +418,8 @@ export const suspects: Suspect[] = [
         lines: [
           'I counted heads at the top of the tower stair at twenty to twelve — I always do, after the year the Miller fell asleep in the privy. Everyone was there. Except the friar.',
           'He came up puffing at about five to twelve. Said he’d “been to the privy”. Then her ladyship and I held the ladder till a quarter past.',
+          'Nobody slipped off during my handout before that, either — a lantern for every hand, and I watched every hand. Only the friar took his and said “privy”, at twenty-five to.',
+          'And after the lanterns the friar and I were in the common room, right under the guest corridor. It creaks like a ship’s deck. Her ladyship’s door shut at twenty past and not one board creaked after it, until the friar went up at a quarter to one.',
         ],
         grants: ['f-headcount', 'f-ysolde-ladder'],
       },
@@ -446,7 +448,7 @@ export const suspects: Suspect[] = [
     ],
     presents: [
       { evidence: 'ale-cask', lines: ['…Lantern Night is long and my guests are short. Half ale, half well. Nobody’s noticed in eleven years. Corvin noticed.'], grants: ['f-dagny-secret'] },
-      { evidence: 'lantern-roll', lines: ['My list! I write the names, Sela ticks them as she lights. Seven ticks… and the friar’s isn’t ticked. He came up late, without his lantern. I assumed he’d lit it off someone else’s.'], grants: ['f-headcount'] },
+      { evidence: 'lantern-roll', lines: ['My list! I write the names, Sela ticks them as she lights. Seven ticks… and the friar’s isn’t ticked. He came up late, without his lantern. Seven up, eight names — I thought he’d simply forgotten it, bless him.'], grants: ['f-headcount'] },
       { evidence: 'decanter', lines: ['That’s my cordial, and it was perfect at twenty past eleven! He tasted it himself. Whatever’s in there now, I didn’t put it there.'] },
       { evidence: 'dagger', lines: ['Vane’s carving knife. It sat on my feast table from ten o’clock on. Anyone could have walked off with it.'], grants: ['f-dagger-table'] },
       { evidence: 'ledger', requires: 'ledger-decoded', lines: ['“D.I. — waters the festival ale.” …Well, he wasn’t wrong.'], grants: ['f-dagny-secret'] },
