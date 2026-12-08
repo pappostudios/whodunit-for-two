@@ -1,4 +1,5 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { Icon } from '../art/Icon';
 import {
   abilityReady, doCombine, doPuzzle, hasFn, puzzleOpen, suspectVisible, spendAbility,
@@ -27,6 +28,8 @@ export function GainList({ keys }: { keys: string[] }) {
 
 export function DocView({ doc }: { doc: DocumentSpec }) {
   const [zoom, setZoom] = useState<number | null>(null);
+  const opener = useRef<HTMLButtonElement>(null);
+  const close = () => { setZoom(null); window.setTimeout(() => opener.current?.focus(), 0); };
   return (
     <>
       <div className={`doc style-${doc.style}`}>
@@ -34,22 +37,30 @@ export function DocView({ doc }: { doc: DocumentSpec }) {
         <Rich text={doc.body} />
         {doc.signature && <div className="sig">{doc.signature}</div>}
       </div>
-      <button className="btn small" onClick={() => setZoom(1.25)} data-testid="read-closely">🔎 {t('readClosely')}</button>
-      {zoom !== null && (
-        <div className="zoom-view" role="dialog" aria-modal="true" aria-label={doc.title ?? t('readClosely')}>
+      <button className="btn small" ref={opener} onClick={() => setZoom(1.25)} data-testid="read-closely">🔎 {t('readClosely')}</button>
+      {zoom !== null && createPortal(
+        <div
+          className="zoom-view"
+          role="dialog"
+          aria-modal="true"
+          aria-label={doc.title ?? t('readClosely')}
+          onKeyDown={(e) => { if (e.key === 'Escape') { e.stopPropagation(); close(); } }}
+        >
           <div className="bar">
-            <button className="btn small" onClick={() => setZoom(Math.max(0.8, zoom - 0.25))} aria-label={t('zoomOut')}>−</button>
-            <button className="btn small" onClick={() => setZoom(Math.min(2.5, zoom + 0.25))} aria-label={t('zoomIn')}>+</button>
-            <button className="btn small primary" autoFocus onClick={() => setZoom(null)}>{t('close')}</button>
+            <button className="btn small zoom-step" onClick={() => setZoom(Math.max(0.8, zoom - 0.25))} aria-label={t('zoomOut')}>−</button>
+            <span className="zoom-level" aria-live="polite">{Math.round(zoom * 100)}%</span>
+            <button className="btn small zoom-step" onClick={() => setZoom(Math.min(2.5, zoom + 0.25))} aria-label={t('zoomIn')}>+</button>
+            <button className="btn small primary" autoFocus onClick={close}>{t('close')}</button>
           </div>
-          <div className="scroller" onKeyDown={(e) => e.key === 'Escape' && setZoom(null)}>
+          <div className="scroller">
             <div className={`doc style-${doc.style}`} style={{ fontSize: `${zoom}rem` }}>
               {doc.title && <h4>{doc.title}</h4>}
               <Rich text={doc.body} />
               {doc.signature && <div className="sig">{doc.signature}</div>}
             </div>
           </div>
-        </div>
+        </div>,
+        document.body,
       )}
     </>
   );

@@ -73,7 +73,8 @@ export function Game({ caseId, fresh, onExit }: Props) {
 
   const toast = useCallback((msg: string) => {
     const id = ++toastId.current;
-    setToasts((ts) => [...ts.slice(-3), { id, msg }]);
+    // Identical messages (e.g. several "Notebook updated") collapse into one; at most 3 on screen.
+    setToasts((ts) => [...ts.filter((x) => x.msg !== msg).slice(-2), { id, msg }]);
     window.setTimeout(() => setToasts((ts) => ts.filter((x) => x.id !== id)), 3800);
   }, []);
 

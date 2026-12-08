@@ -138,3 +138,44 @@
   --icon-fill: #ff8fd0;
   --head-spacing: 0.06em;
 }
+
+/* ---------- Theme flourishes (decorative only; tokens above carry all contrast) ---------- */
+
+/* Fantasy: inked double rule inside panels and cards, wax-red headings rule. */
+[data-theme='fantasy'] .panel:not(.flat),
+[data-theme='fantasy'] .modal {
+  box-shadow: inset 0 0 0 3px var(--panel), inset 0 0 0 4px rgba(156, 123, 74, 0.45), var(--shadow);
+}
+[data-theme='fantasy'] .topbar,
+[data-theme='fantasy'] .modal-head { border-bottom: 3px double var(--border); }
+[data-theme='fantasy'] .btn.primary { box-shadow: inset 0 0 0 1px rgba(251, 241, 220, 0.35), 0 2px 0 #4e1212; }
+[data-theme='fantasy'] .main > h1,
+[data-theme='fantasy'] .story > h1 { color: var(--accent); }
+
+/* Noir: brass hairlines, art-deco stepped corners, gilt primary buttons. */
+[data-theme='noir'] .topbar { border-bottom: 3px double var(--border); }
+[data-theme='noir'] .modal-head { border-bottom: 3px double var(--border); }
+[data-theme='noir'] .btn.primary { background: linear-gradient(180deg, #ecca72 0%, #d9b45a 55%, #c39a3d 100%); }
+[data-theme='noir'] .panel:not(.flat) {
+  background-image:
+    linear-gradient(var(--accent), var(--accent)), linear-gradient(var(--accent), var(--accent)),
+    linear-gradient(var(--accent), var(--accent)), linear-gradient(var(--accent), var(--accent));
+  background-size: 14px 2px, 2px 14px, 14px 2px, 2px 14px;
+  background-position: 6px 6px, 6px 6px, calc(100% - 6px) calc(100% - 6px), calc(100% - 6px) calc(100% - 6px);
+  background-repeat: no-repeat;
+}
+[data-theme='noir'] .tabbar button[aria-current='page'] { text-shadow: 0 0 12px rgba(217, 180, 90, 0.35); }
+
+/* Sci-fi: soft neon glow on the active and primary elements, glassy panels. */
+[data-theme='scifi'] .btn.primary { box-shadow: 0 0 0 1px rgba(126, 231, 255, 0.6), 0 0 18px rgba(126, 231, 255, 0.35); }
+[data-theme='scifi'] .tabbar button[aria-current='page'] svg { filter: drop-shadow(0 0 6px rgba(126, 231, 255, 0.7)); }
+[data-theme='scifi'] .panel:not(.flat),
+[data-theme='scifi'] .place-card,
+[data-theme='scifi'] .suspect-card,
+[data-theme='scifi'] .ev-card {
+  background-image: linear-gradient(180deg, rgba(126, 231, 255, 0.06) 0%, transparent 40%);
+}
+[data-theme='scifi'] .topbar,
+[data-theme='scifi'] .modal-head { box-shadow: 0 1px 0 rgba(255, 143, 208, 0.35); }
+[data-theme='scifi'] .main > h1,
+[data-theme='scifi'] .story > h1 { text-shadow: 0 0 18px rgba(126, 231, 255, 0.35); }

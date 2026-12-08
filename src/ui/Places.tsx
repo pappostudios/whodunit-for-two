@@ -1,10 +1,10 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Scene } from '../art/Scene';
 import { doSpot, hasFn, locationOpen, spotOpen, type GameState } from '../engine/engine';
 import { evalReq } from '../engine/req';
 import type { ClassId, Location, Spot } from '../engine/types';
 import { t } from '../i18n';
-import { D20, Rich, useGame } from './common';
+import { D20, reducedMotion, Rich, useGame } from './common';
 import type { HubNav } from './Hub';
 import { diceSound } from '../audio/ambience';
 import { GainList } from './EvidenceTab';
@@ -63,7 +63,15 @@ function PlaceView({ loc, nav }: { loc: Location; nav: HubNav }) {
   const { def, state, apply } = useGame();
   const has = hasFn(state);
   const [result, setResult] = useState<{ spot: Spot; keys: string[] } | null>(null);
+  const resultRef = useRef<HTMLDivElement>(null);
   useEffect(() => setResult(null), [loc.id]);
+  // On small screens the finding renders below the spot list: bring it into view.
+  useEffect(() => {
+    const el = resultRef.current;
+    if (!result || !el?.scrollIntoView) return;
+    const r = el.getBoundingClientRect();
+    if (r.top < 0 || r.bottom > window.innerHeight - 70) el.scrollIntoView({ block: 'start', behavior: reducedMotion() ? 'auto' : 'smooth' });
+  }, [result]);
   const spots = loc.spots.filter((s) => spotOpen(loc, s, has));
 
   return (
@@ -97,7 +105,7 @@ function PlaceView({ loc, nav }: { loc: Location; nav: HubNav }) {
         })}
       </div>
       {result && (
-        <div className="panel finding" aria-live="polite" key={result.spot.id}>
+        <div className="panel finding" aria-live="polite" key={result.spot.id} ref={resultRef}>
           <h3>{result.spot.label}</h3>
           <Rich text={result.spot.text} />
           <GainList keys={result.keys} />

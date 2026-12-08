@@ -27,6 +27,10 @@ A requirement (`Req`) is `"key" | { all: Req[] } | { any: Req[] }`. Requirements
 | `Objective` | — | completes when `requires` holds |
 | `Checkpoint` (chapter 1–2 deduction) | all objectives done | `checkpointN`, then `chapterN+1` |
 
+**Several reactions to the same evidence.** A suspect may list more than one `Present` entry for the same evidence. The game plays the *first* entry whose `requires` holds, so put conditional entries (e.g. `requires: 'chapter3'`) **before** the unconditional fallback. Each entry is its own action: a conditional reaction that unlocks later can still be triggered after the fallback was seen.
+
+**Locked evidence.** An item with `puzzle` shows `description`/`document`/`short` while locked and `revealed.description`/`revealed.document`/`revealed.short` once solved.
+
 ## Text
 
 - `{p1}`, `{p2}` = player names; `{lead}` / `{partner}` = this chapter's lead detective and the other one.
@@ -57,7 +61,7 @@ Optional `time: { start, end? }` in minutes after midnight (values ≥1440 are a
 
 ## `npm run validate` checks
 
-unique ids · every reference resolves · unlock graph acyclic · every evidence/fact/location/spot/topic/present/combo reachable · chapter 3 reachable · luck never gates (bonus keys unrequired) · truth timeline consistent · every false claim exposable · exactly one suspect left standing and it is the solution · culprit dimensions doubly supported · **robustness**: removing any single non-gate clue still leaves a unique solution · 5–6 suspects, 25–35 evidence. Output names suspect ids only.
+unique ids · every reference resolves · unlock graph acyclic · every evidence/fact/location/spot/topic/present/combo reachable · chapter 3 reachable · luck never gates (bonus keys unrequired) · truth timeline consistent · every false claim exposable · exactly one suspect left standing and it is the solution · culprit dimensions doubly supported · **robustness**: removing any single non-gate clue still leaves a unique solution · 5–6 suspects, 25–35 evidence. Output is spoiler-free (counts only); run `npx tsx scripts/validate.ts --spoilers` to see which suspect ids are left standing and which clue keys gate progress.
 
 ## Adding a case
 

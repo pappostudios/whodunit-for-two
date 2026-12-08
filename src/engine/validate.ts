@@ -7,6 +7,8 @@ export interface ValidationReport {
   errors: string[];
   warnings: string[];
   info: string[];
+  /** Author-only details that name suspect ids or clue keys (printed with --spoilers). */
+  spoilers: string[];
 }
 
 type Has = (k: string) => boolean;
@@ -40,6 +42,7 @@ export function validateCase(def: CaseDef): ValidationReport {
   const errors: string[] = [];
   const warnings: string[] = [];
   const info: string[] = [];
+  const spoilers: string[] = [];
   const idx = indexCase(def);
   const strict = !def.hidden;
 
@@ -275,7 +278,10 @@ export function validateCase(def: CaseDef): ValidationReport {
 
   /* ---------- logic: exactly one culprit ---------- */
   const result = deduce(def, has);
-  info.push(`suspects standing with all clues: [${result.remaining.join(', ')}]`);
+  info.push(
+    `suspects standing with all clues: ${result.remaining.length}${result.remaining.length === 1 && result.remaining[0] === acc.solution.culprit ? ' (unique, matches the solution)' : ''}`,
+  );
+  spoilers.push(`standing: [${result.remaining.join(', ')}]`);
   if (result.remaining.length !== 1) errors.push(`logic leaves ${result.remaining.length} suspects standing (need exactly 1)`);
   else if (result.remaining[0] !== acc.solution.culprit) errors.push('logic leaves a suspect standing who is not the solution');
   if (!result.establishedAll) errors.push('culprit means/opportunity/motive not all established');
@@ -312,7 +318,8 @@ export function validateCase(def: CaseDef): ValidationReport {
     const r2 = deduce(def, (x) => s2.keys.has(x));
     if (r2.remaining.length !== 1 || r2.remaining[0] !== acc.solution.culprit || !r2.establishedAll) fragile.push(k);
   }
-  info.push(`progression gates (guaranteed by objectives): ${gates.length} [${gates.join(', ')}]`);
+  info.push(`progression gates (guaranteed by objectives): ${gates.length}`);
+  spoilers.push(`gates: [${gates.join(', ')}]`);
   fragile.forEach((k) => (strict ? errors : warnings).push(`missing clue "${k}" alone makes the case unsolvable`));
 
   /* ---------- red herrings ---------- */
@@ -336,5 +343,5 @@ export function validateCase(def: CaseDef): ValidationReport {
   for (const ch of def.chapters) for (const o of ch.objectives) {
     if (!evalReq(o.requires, has)) errors.push(`objective ${o.id} can never be completed`);
   }
-  return { caseId: def.id, errors, warnings, info };
+  return { caseId: def.id, errors, warnings, info, spoilers };
 }

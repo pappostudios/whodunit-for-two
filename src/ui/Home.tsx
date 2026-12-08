@@ -87,7 +87,7 @@ export function Home({ onPlay }: { onPlay: (r: Route) => void }) {
 
       <section aria-labelledby="cases-h">
         <h2 id="cases-h">{t('chooseCase')}</h2>
-        <div className="card-grid" role="group" aria-labelledby="cases-h">
+        <div className="card-grid case-grid" role="group" aria-labelledby="cases-h">
           {cases.map(({ meta }) => (
             <button
               key={meta.id}

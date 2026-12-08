@@ -37,7 +37,7 @@ export function Epilogue() {
       </div>
       <h2>{t('reconstruction')}</h2>
       {def.epilogue.segments.map((seg, i) => (
-        <section key={i} className="beat" style={{ marginBottom: '1.2rem' }}>
+        <section key={i} className="beat seg" style={{ marginBottom: '1.2rem' }}>
           <Rich text={seg.text} />
           <div>
             {seg.clues.map((k) => {
@@ -53,7 +53,7 @@ export function Epilogue() {
           </div>
         </section>
       ))}
-      <Rich text={def.epilogue.closing} className="beat" />
+      <Rich text={def.epilogue.closing} className="beat seg" />
       <Ornament />
       <h2>{t('stats')}</h2>
       <div className="stat-grid">

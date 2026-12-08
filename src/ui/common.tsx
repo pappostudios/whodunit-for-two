@@ -121,10 +121,17 @@ export function Modal({
             <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" /></svg>
           </button>
         </div>
-        {children}
+        <div className="modal-body">{children}</div>
       </div>
     </div>
   );
+}
+
+/** True when the player (settings) or the OS asked for less motion. */
+export function reducedMotion() {
+  if (typeof document === 'undefined') return true;
+  if (document.documentElement.dataset.motion === 'reduce') return true;
+  return typeof window !== 'undefined' && !!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
 }
 
 /* ---------------- small svgs ---------------- */

@@ -4,7 +4,7 @@ import { Icon } from '../art/Icon';
 import { doPresent, doTopic, hasFn, leadIndex, presentEntry, presentId, presentReaction, suspectVisible, topicOpen } from '../engine/engine';
 import type { Line, Suspect } from '../engine/types';
 import { t } from '../i18n';
-import { Rich, useGame } from './common';
+import { reducedMotion, Rich, useGame } from './common';
 import type { HubNav } from './Hub';
 import { GainList } from './EvidenceTab';
 
@@ -95,7 +95,7 @@ function SuspectView({ s, nav }: { s: Suspect; nav: HubNav }) {
   }, [nav.present]);
 
   useEffect(() => {
-    logRef.current?.lastElementChild?.scrollIntoView?.({ block: 'nearest', behavior: 'smooth' });
+    logRef.current?.lastElementChild?.scrollIntoView?.({ block: 'nearest', behavior: reducedMotion() ? 'auto' : 'smooth' });
   }, [log.length]);
 
   const topics = s.topics.filter((tp) => topicOpen(s, tp, has));

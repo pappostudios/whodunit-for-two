@@ -2,17 +2,18 @@
 
 ## Done
 - Phase 0: research, DESIGN.md
-- Phase 1: engine (keys/requirements model, actions, simulate, scoring, abilities), validator, UI (home, class pick, intro/cast, hub with places/evidence/people/notebook/hints, checkpoint, accusation, epilogue), theming (home/fantasy/noir/scifi tokens), SVG art kit (icons, portraits, scenes, case covers), WebAudio ambience, i18n layer, sample case, unit tests, generic e2e walkthrough driver.
-- Phase 2: fantasy case "Murder on Lantern Night" (validated, e2e desktop + mobile).
-- Phase 3 (in progress): bibles for the noir and sci-fi cases written in `_author/`; their data is being authored in `src/cases/noir` and `src/cases/scifi` (registered; stubs until finished).
-- Phase 4 (started): app renamed "Whodunit for Two"; PWA icons (`npm run icons`); `npm run play` (build + LAN serve + URLs); mobile objectives panel collapses with a next-objective preview; `qa/shots.mjs` screenshot helper.
+- Phase 1: engine, validator, UI, theming, SVG art kit, WebAudio ambience, i18n layer, sample case, unit tests, e2e driver.
+- Phase 2: fantasy case "Murder on Lantern Night".
+- Phase 3: noir case "Moonlight on the Meridian" and sci-fi case "Aurora Hour on Halcyon Ring" (bibles in `_author/`, data drafted by authoring subagents, reviewed and validated).
+- Phase 4: app renamed "Whodunit for Two"; PWA icons; `npm run play`; offline + accessibility e2e tests; mobile objectives panel; party-powers chip; combine nudge; idle-aware timer.
+- Phase 5 (QA): blind playtests (all three solved, no second plausible culprit), adversarial reviews per case, proofreading pass, UX screenshot pass; fixes applied after each.
 
 ## Next
-- Finish + validate noir and sci-fi cases, e2e both.
-- Phase 5: QA (validate, unit, e2e, blind playtests, adversarial reviews, proofreading, UX screenshots)
-- Phase 6: README, DEPLOY.md, dist.zip, MORNING_REPORT.md
+- Final full check: `npm ci && npm run validate && npm test && npm run e2e && npm run build`, then `dist.zip`.
+- Optional stretch: rom-com case.
 
 ## Notes for resuming
 - `npm run validate` / `npm test` / `npm run e2e` (e2e reuses a server on :4317 if one is running: rebuild first with `npx vite build`).
 - Sample case is hidden; show it with `?dev=1`.
-- `node qa/shots.mjs <caseId> http://localhost:4317/` writes screenshots to qa/shots (git-ignored).
+- QA helpers: `qa/shots.mjs` (screenshots), `qa/pt.mjs` (step-by-step browser driver used by blind playtesters), `qa/serve.mjs` (static server for a frozen build copy).
+- Edit files with LF line endings (`.gitattributes` enforces LF in git).
