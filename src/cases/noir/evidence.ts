@@ -125,7 +125,7 @@ export const evidence: Evidence[] = [
       style: 'log',
       title: 'Conductor’s Log — Train 714 — O. Finch',
       body:
-        '21:35 — All aboard. Rain. Dining car reports the champagne “adequate”.\n21:45 — Tickets punched, Cars A & B, except **B4** (Mr Crane “not to be disturbed”; door shut on my hat).\n23:25 — Car B. **Miss Lark leaving B4 in tears.** Not my business. Noted anyway.\n23:47 — B4 rings: heating “arctic”.\n23:48 — **B4 ticket punched at last. Mr Crane alive** and complaining. Orders cocoa “at midnight SHARP”. Passed to the steward.\n23:52 — Grenmoor Tunnel. 23:58 — Out. All well.\n00:00 — Steward reports **B4 does not answer**. Tray left at the door.\n00:35 — ALARM. Miss Ashby. Mr Crane dead in B4. Inspector Quill informed. Heaven help us.',
+        '21:35 — All aboard. Rain. Dining car reports the champagne “adequate”.\n21:45 — Tickets punched, Cars A & B, except **B4** (Mr Crane “not to be disturbed”; door shut on my hat).\n23:25 — Car B. **Miss Lark leaving B4 in tears.** Not my business. Noted anyway.\n23:47 — B4 rings: heating “arctic”.\n23:48 — **B4 ticket punched at last. Mr Crane alive** and complaining. Orders cocoa “at midnight SHARP”. Passed to the steward.\n23:52 — Grenmoor Tunnel. 23:58 — Out. All well.\n00:00 — Steward reports **B4 does not answer**. Tray left at the door.\n00:30 — ALARM. Miss Ashby. Mr Crane dead in B4. Inspector Quill informed. Heaven help us.',
     },
   },
   {

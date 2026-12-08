@@ -58,7 +58,7 @@ export const locations: Location[] = [
     short: 'A narrow corridor of polished doors.',
     scene: 'traincar',
     description:
-      'A narrow corridor lined with polished walnut doors: B1 to B3 empty tonight (it is the off-season), **B4** (Crane), **B5** (his secretary, Penelope Ashby), and B6, empty — until now. Brass lamps sway with the train. At the rear end a door leads back into the Dining Car vestibule; at the front, Sleeping Car A.',
+      'A narrow corridor lined with polished walnut doors: B1 and B3 empty tonight (it is the off-season), B2 yours, **B4** (Crane), **B5** (his secretary, Penelope Ashby), and B6, empty — until now. Brass lamps sway with the train. At the rear end a door leads back into the Dining Car vestibule; at the front, Sleeping Car A.',
     spots: [
       {
         id: 'cb-tray',
@@ -137,7 +137,7 @@ export const locations: Location[] = [
       {
         id: 'lg-bar',
         label: 'The honour bar',
-        text: 'A mirrored bar with a brass clock and a little locked honour box. Finch unlocks it for you with a sigh: inside are tonight’s signed chits.',
+        text: 'A mirrored bar with a brass clock and a little locked honour box. Its long mirror looks straight down the aisle to the Observation Car door. Finch unlocks it for you with a sigh: inside are tonight’s signed chits.',
         grants: ['bar-chits'],
       },
       {

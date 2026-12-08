@@ -22,7 +22,7 @@ const meridianMoonlight: CaseDef = {
   },
   intro: [
     'October, 1928. Rain on the windows, champagne in the glasses, and the **Meridian Express No. 714** gliding out of Halloway Central on its overnight run to the seaside resort of **Port Celeste**.\n\n{p1} and {p2} have a first-class compartment, a weekend with nothing in it, and a reputation — thanks to two lucky cases and a gushing Sunday paper — as *“the amateur sleuths of the season”*. They have sworn a solemn oath not to talk about murder for forty-eight hours.',
-    'Dinner was a spectacle. The famous impresario **Augustus Crane** stood up between the soup and the fish to announce that he had sold his hit song, *“Moonlight on the Meridian”*, to the pictures for fifty thousand dollars — and that the film star at his own table would not be starring in it. Gin was thrown. Threats were made. Somebody’s monocle fell into the consommé.\n\nAfterwards, in the Lounge Car, by candle-lamp, the pianist played that very song while the train sang through the dark. {p1} asked {p2} to dance. {p2} said yes.',
+    'Dinner was a spectacle. The famous impresario **Augustus Crane** stood up between the soup and the fish to announce that he had sold his hit song, *“Moonlight on the Meridian”*, to the pictures for fifty thousand dollars — and that the film star at his own table would not be starring in it. Gin was thrown. Threats were made. Somebody’s monocle fell into the consommé.\n\nAfterwards, in the Lounge Car, the pianist played that very song while the train sang through the dark. {p1} asked {p2} to dance. {p2} said yes. By the time the candle-lamps were lit for the Moonlight Hour, the two of them had retired, a little giddy, to compartment B2.',
     'At **half past midnight** a scream tore down the length of Sleeping Car B.\n\nAugustus Crane is dead at the writing desk of his compartment, struck once on the back of the head. Everything around him — the desk, the carpet, the man himself — is dusted with a fine black film of **soot**.',
     'Out in the corridor, a woman in a wheelchair with one ankle in plaster is already giving orders.\n\n“**Inspector Mabel Quill**,” she says. “Off duty, on holiday, and in a foul mood. The Meridian does not stop before Port Celeste at twenty to seven — so whoever did this is aboard, and so are we.” She looks the two of you up and down. “I read the Sunday papers. You’ll do. Find me a murderer by breakfast.”\n\n{p1} looks at {p2}. So much for the oath.',
   ],
@@ -106,7 +106,7 @@ const meridianMoonlight: CaseDef = {
         success: '“His own Golden Lyre,” says the Inspector, with deep satisfaction. “Out of the window, into the Grenmoor, under six inches of coal dust by now. We’ll never find it, and we don’t need to.”',
       },
       outro:
-        'The lies peel away one by one. Vivian’s visit; the secretary and the nephew burgling a trunk; the doctor and his moonlit viaduct. Everybody had a reason to hate Augustus Crane. And now — maddeningly — everybody has an alibi that holds.\n\nInspector Quill counts them off on her fingers. “The secretary and the nephew were in the baggage car, past Finch. The doctor was in the observation car, past two witnesses. And everyone who *could* have walked forward to Car B during the tunnel was sitting in the Lounge Car under the candle-lamps…”\n\n“…listening to the piano,” says {partner}.\n\nFrom the Lounge Car, faintly, comes the sound of the piano. Teddy is playing *“Moonlight on the Meridian”* again, softly, for nobody. In the middle of the song his left hand stumbles, and he swears cheerfully under his breath.\n\nVivian Lark, passing with a fresh gin, frowns. “Funny,” she murmurs. “He had that bit perfect earlier.”',
+        'The lies peel away one by one. Vivian’s visit; the secretary and the nephew burgling a trunk; the doctor and his moonlit viaduct. Augustus Crane collected enemies the way other men collect cufflinks. And now — maddeningly — everybody has an alibi that holds.\n\nInspector Quill counts them off on her fingers. “The secretary and the nephew were in the baggage car, past Finch. The doctor was in the observation car, past two witnesses. And everyone who *could* have walked forward to Car B during the tunnel was sitting in the Lounge Car under the candle-lamps…”\n\n“…listening to the piano,” says {partner}.\n\nFrom the Lounge Car, faintly, comes the sound of the piano. Teddy is playing *“Moonlight on the Meridian”* again, softly, for nobody. In the middle of the song his left hand stumbles, and he swears cheerfully under his breath.\n\nVivian Lark, passing with a fresh gin, frowns. “Funny,” she murmurs. “He had that bit perfect earlier.”',
       talk: [
         'Each of you name the single clue you think matters most so far. Then swap — and argue for the *other* person’s clue as if it were your own.',
         'Crane stole from everyone: credit, money, careers. Does that change how you feel about solving his murder? Take a minute. There’s no wrong answer, only a train arriving at dawn.',
@@ -116,11 +116,11 @@ const meridianMoonlight: CaseDef = {
       n: 3,
       title: 'The Bridge',
       intro:
-        'The sky over the sea is turning from black to navy. Teddy Marchetti has gone to his compartment to change his shirt, and for the first time tonight the piano bench behind the palms stands **empty**.\n\nA pianist who plays for an hour without stopping. A song that was perfect once and fumbled ever after. Find out how a man can play the piano without being there — and who passed the galley hatch while he did. Then make your accusation to the Inspector: culprit, method and motive.',
+        'The sky over the sea is turning from black to navy. Every alibi on this train now holds — and one of them holds a little *too* well.\n\nSearch again, ask again, and think about what everyone in that lounge actually *heard*. Then make your accusation to the Inspector: culprit, method and motive.',
       objectives: [
-        { id: 'o3-pianola', label: 'Find out how a pianist can play without being there', requires: 'pianola-roll', hints: ['Finch told you something about the lounge piano right at the start.', 'The piano is a pianola. Where would someone hide a roll in a hurry? Teddy isn’t sitting on it now.', 'Search “Inside the piano bench” in the Lounge Car.'] },
+        { id: 'o3-pianola', label: 'Look again at the Lounge Car', requires: 'pianola-roll', hints: ['Finch told you something about the lounge piano right at the start.', 'The piano is a pianola. Where would someone hide a roll in a hurry? Teddy isn’t sitting on it now.', 'Search “Inside the piano bench” in the Lounge Car.'] },
         { id: 'o3-hatch', label: 'Learn who passed the galley hatch at 23:51', requires: 'f-white-jacket', hints: ['Anyone walking forward from the Lounge Car to Car B had to pass one person’s little window.', 'Benny the steward was in the galley at the front of the Dining Car all through the Moonlight Hour.', 'Ask Benny “Did anyone pass your hatch during the Moonlight Hour?”'] },
-        { id: 'o3-confront', label: 'Confront the person whose music was too perfect', requires: 'f-alibi-broken', hints: ['Someone swore they never left their seat for an hour and a half.', 'Show that person the pianola roll — or the cuffs from their laundry bag.', 'Present the pianola roll (or the sooty cuffs) to Teddy Marchetti.'] },
+        { id: 'o3-confront', label: 'Break the alibi that holds too well', requires: 'f-alibi-broken', hints: ['Someone swore they never left their seat for an hour and a half.', 'Show that person the pianola roll — or the cuffs from their laundry bag.', 'Present the pianola roll (or the sooty cuffs) to Teddy Marchetti.'] },
       ],
       talk: [
         'Before you accuse: each of you tell the story of the night out loud, start to finish, in under a minute. Where do your two stories differ?',
@@ -196,11 +196,11 @@ const meridianMoonlight: CaseDef = {
     ],
     solution: { culprit: 'teddy', method: 'm-lyre', motive: 'mo-song' },
     wrongCulprit: {
-      vivian: '“A thrown gin is not a murder,” says the Inspector. “She left B4 at 23:25 and Crane was rude to Finch at 23:48. Then she sat in armchair three all hour and signed for gin in the middle of the tunnel. Who could slip away from that lounge without passing her?”',
-      colonel: '“He’d dearly love to be guilty of something,” says the Inspector. “But his revolver was never fired, and he signed for a large whisky in the middle of the tunnel with Miss Lark at his elbow. Look again at that lounge — at the corner nobody could see.”',
+      vivian: '“A thrown gin is not a murder,” says the Inspector. “She left B4 at 23:25 and Crane was rude to Finch at 23:48. Then she sat in armchair three all hour and signed for gin in the middle of the tunnel. Not her.”',
+      colonel: '“He’d dearly love to be guilty of something,” says the Inspector. “But his revolver was never fired, and he signed for a large whisky in the middle of the tunnel with Miss Lark at his elbow. His alibi holds.”',
       penelope: '“Miss Ashby was burgling a trunk in the baggage car with the nephew, beyond Finch in Car A, from twenty to twelve till five past,” says the Inspector. “Guilty of larceny with a hairpin. Not of this.”',
       lionel: '“The nephew was elbow-deep in his uncle’s trunk with Miss Ashby, beyond Finch in Car A, the whole time,” the Inspector says. “Inheriting isn’t murder. It just looks like it in a bad light.”',
-      brandt: '“The doctor was at the back of the train with his sketchbook,” says the Inspector, “and nobody came up that lounge aisle from the back until he did, at ten past twelve. Two witnesses. Who was at the *front* of the lounge?”',
+      brandt: '“The doctor was at the back of the train with his sketchbook,” says the Inspector, “and nobody came up that lounge aisle from the back until he did, at ten past twelve. Two witnesses. His alibi holds.”',
       default: 'The Inspector shakes her head. “Not that one. Who could have walked to B4 during the tunnel without anyone noticing they’d gone?”',
     },
     wrongMethod: {
@@ -335,7 +335,7 @@ const meridianMoonlight: CaseDef = {
     { t: 1439, end: 1470, who: ['teddy'], where: 'lounge', what: 'Back behind the palms; roll ends 00:01, rewound and hidden; encore played by hand, bridge fumbled' },
     { t: 1440, who: ['benny'], where: 'car-b', what: 'Benny knocks at B4 with the cocoa; no answer; tray left at the door' },
     { t: 1445, who: ['penelope', 'lionel', 'finch'], where: 'car-a', what: 'Penelope and Lionel come back through Car A together; Finch sees them' },
-    { t: 1446, who: ['penelope', 'lionel'], where: 'car-b', what: 'They pass the cocoa tray outside B4; Lionel sees Penelope to B5' },
+    { t: 1446, who: ['penelope', 'lionel'], where: 'car-b', what: 'Lionel sees Penelope to B5; they see the cocoa tray outside B4 next door' },
     { t: 1447, end: 1470, who: ['penelope'], where: 'b5', what: 'Penelope in B5 with her recovered references' },
     { t: 1447, end: 1470, who: ['lionel'], where: 'car-a', what: 'Lionel in A3 with his IOUs' },
     { t: 1450, who: ['brandt'], where: 'lounge', what: 'Dr Brandt walks forward through the lounge, seen by Vivian and the Colonel' },

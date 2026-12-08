@@ -105,7 +105,7 @@ export const suspects: Suspect[] = [
         label: 'Tell us about your train.',
         lines: [
           'With pleasure! Front to back: the **Baggage Car**, **Sleeping Car A**, **Sleeping Car B**, the **Dining Car** with the galley at its front end, the **Lounge Car**, and the **Observation Car** at the tail. To go from the lounge to Car B you pass forward through the dining car. From the observation car the only way forward is down the whole lounge aisle, past the armchairs.',
-          'And the lounge piano, I’ll have you know, is a genuine Steck **pianola**. Load a roll, push the lever, and it plays itself — flawlessly — on nights with no pianist. Mr Marchetti calls it “the competition”. He won’t let anybody touch it.',
+          'And the lounge piano, I’ll have you know, is a genuine Halloway Grand **pianola**. Load a roll, push the lever, and it plays itself — flawlessly — on nights with no pianist. Mr Marchetti calls it “the competition”. He won’t let anybody touch it.',
         ],
         grants: ['f-layout', 'f-pianola'],
       },
@@ -224,7 +224,7 @@ export const suspects: Suspect[] = [
         label: 'Did anyone pass your hatch during the Moonlight Hour?',
         requires: 'chapter3',
         lines: [
-          'Now you ask — yes. Once. About nine minutes to midnight, just before the tunnel. Someone went past the hatch, quick, heading **forward**, towards Car B. I only see the middle of people through that hatch.',
+          'Now you ask — the doctor in his tweed, going back towards the lounge at twenty-five to, and forward again after ten past. And once more, about nine minutes to midnight, just before the tunnel: someone quick, heading **forward**, towards Car B. I only see the middle of people through that hatch. I never saw them come back — by two minutes to I had my back to the hatch, pouring cocoa.',
           ['lead', 'What did you see?'],
           'A **white dinner jacket**. White cuffs. Moving fast. I thought — well, I didn’t think. I had cocoa on.',
         ],
@@ -399,7 +399,7 @@ export const suspects: Suspect[] = [
         label: 'Where were you during the Moonlight Hour?',
         lines: [
           'Armchair three, Lounge Car, from half past eleven to half past twelve, drinking to my ruined career. The Colonel was in armchair four the whole time, telling me about Mafeking. *Twice*.',
-          'He only got up once — during that ghastly tunnel, when you can’t hear yourself think — and we went to the bar together and signed for drinks. Too loud to talk, darling, so we drank.',
+          'He only got up once after the first round — during that ghastly tunnel, when you can’t hear yourself think — and we went to the bar together and signed for drinks. Too loud to talk, darling, so we drank.',
           'And the piano never stopped, except you couldn’t hear a note in the tunnel. Teddy played like an angel tonight. I’ll come back to that.',
         ],
         grants: ['f-vivian-lounge', 'f-vivian-saw-colonel', 'f-heard-piano'],
@@ -491,7 +491,7 @@ export const suspects: Suspect[] = [
         id: 'hour',
         label: 'Where were you during the Moonlight Hour?',
         lines: [
-          'Armchair four, Lounge Car, the entire hour. Like a sentry. Miss Lark in armchair three across the aisle, the whole time — lovely gel, cries a great deal. She only got up once: in the tunnel, when we went to the bar together and signed for drinks. Couldn’t hear a blessed thing in there.',
+          'Armchair four, Lounge Car, the entire hour. Like a sentry. Miss Lark in armchair three across the aisle, the whole time — lovely gel, cries a great deal. She only got up once after the first round: in the tunnel, when we went to the bar together and signed for drinks. Couldn’t hear a blessed thing in there.',
           'And the pianist played all night. Never stopped, except you couldn’t hear him in the tunnel. Nobody could.',
         ],
         grants: ['f-colonel-lounge', 'f-colonel-saw-vivian', 'f-heard-piano'],
@@ -676,7 +676,7 @@ export const suspects: Suspect[] = [
         requires: { all: ['chapter2', 'f-lionel-dining'] },
         lines: [
           '“Closes at 23:30 sharp.” “Shown out 23:30.” Benny, you treacherous angel.',
-          'Fine. I was shooed out at half past. At a quarter to I went forward to the baggage car to steal back my IOUs from Uncle’s trunk — and found Penelope already elbow-deep in it. We stayed together till five past twelve and walked back past the cocoa tray. Not a hanging offence, surely? Only a slightly embarrassing one.',
+          'Fine. I was shooed out at half past. At a quarter to I went forward to the baggage car to steal back my IOUs from Uncle’s trunk — and found Penelope already elbow-deep in it. We stayed together till five past twelve and walked back to her door — the cocoa tray was already sitting outside Uncle’s, next along. Not a hanging offence, surely? Only a slightly embarrassing one.',
         ],
         grants: ['f-lionel-account'],
       },
