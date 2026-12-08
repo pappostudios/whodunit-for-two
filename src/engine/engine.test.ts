@@ -22,6 +22,9 @@ describe('requirements', () => {
   });
   it('normalizes answers', () => {
     expect(normalizeAnswer(' ré-d  rose! ')).toBe('REDROSE');
+    expect(normalizeAnswer('קרדיט־לקריין, בָּלְבַד!')).toBe(normalizeAnswer('קרדיט לקריין בלבד'));
+    expect(normalizeAnswer('לפירעון')).toBe(normalizeAnswer('לפירעונ'));
+    expect(normalizeAnswer('תה ״עלי״ גחלת׳')).toBe(normalizeAnswer('תה עלי גחלת'));
   });
 });
 

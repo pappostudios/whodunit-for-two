@@ -1,4 +1,5 @@
 import type { GameState } from '../engine/engine';
+import { t } from '../i18n';
 
 const PREFIX = 'cc.save.v1.';
 
@@ -48,5 +49,5 @@ export function listSaves(): GameState[] {
 export function formatDuration(ms: number) {
   const m = Math.floor(ms / 60000);
   const h = Math.floor(m / 60);
-  return h ? `${h}h ${m % 60}m` : `${m}m`;
+  return h ? t('durationHM', { h, m: m % 60 }) : t('durationM', { m });
 }

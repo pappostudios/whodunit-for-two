@@ -1,5 +1,15 @@
 # Good morning! Whodunit for Two is ready
 
+## New this morning: עברית (Hebrew)
+
+The whole game now plays in Hebrew: every screen, all three cases, right-to-left layout and Hebrew fonts for each theme.
+
+- **Switch language:** tap **עברית** / **English** at the top of the home screen (also in Settings). A phone set to Hebrew opens in Hebrew. You can switch mid-game; progress is kept.
+- **Name in Hebrew:** „בלשים בשניים”. **Case titles:** „רצח בליל הפנסים”, „אור ירח על המרידיאן”, „שעת הזוהר בטבעת הלקיון”.
+- **Puzzles:** the word puzzles (a cipher, a telegraph code, a passcode) were re-made to work in Hebrew. The English answers are still accepted.
+- **Checked:** `npm run validate` now also checks every translation for completeness and re-runs the fair-play checker on each Hebrew case. The browser tests play every case through in Hebrew on phone and laptop sizes, plus accessibility checks in Hebrew. Each case was proofread in Hebrew against the English, clue by clue.
+- **Live:** pushed to GitHub, so the live site updates within a couple of minutes.
+
 ## Play it (one line)
 
 ```
@@ -34,7 +44,8 @@ Pick a hint style at the start: **Cozy** (free hints), **Classic** (hints cost p
 ## Known limitations
 
 - Two-phone play means two independent copies of the game: progress isn't synced between devices.
-- English only for now (the text layer is ready for more languages).
+- English and Hebrew. The Hebrew was translated and proofread by AI, so a native read-through may still find a clumsy line here and there; puns that don't survive translation were replaced with Hebrew ones.
+- Hebrew addresses the two of you in the plural and avoids gendered words next to your names; the fantasy class names use the usual masculine form (נוכל, כוהן, פייטן, קוסם, סייר).
 - The blind playtesters found the cases fair but on the easy side for "Tricky": attentive players will often have a strong suspect before chapter 3. The final accusation still needs all three parts right.
 - A wrong accusation tells you which part (who, how or why) was off first, so trial and error is possible. It costs points instead of being blocked.
 - The play-time counter only counts time when someone has touched the game in the last few minutes.

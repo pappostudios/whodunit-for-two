@@ -210,6 +210,8 @@ const he: Strings = {
   victim: 'הקורבן',
   skipToContent: 'דילוג לתוכן',
   backArrow: '→',
+  durationHM: '{h} שע׳ {m} דק׳',
+  durationM: '{m} דק׳',
   investigationNav: 'חקירה',
   switchLanguage: 'English',
   switchLanguageLabel: 'Switch to English',

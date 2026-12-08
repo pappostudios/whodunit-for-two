@@ -21,6 +21,7 @@ export function setLocale(code: string) {
   if (typeof document !== 'undefined') {
     document.documentElement.lang = current.code;
     document.documentElement.dir = current.dir;
+    document.title = current.strings.appName;
   }
 }
 

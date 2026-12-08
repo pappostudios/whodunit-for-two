@@ -205,6 +205,8 @@ const en = {
   victim: 'Victim',
   skipToContent: 'Skip to content',
   backArrow: '←',
+  durationHM: '{h}h {m}m',
+  durationM: '{m}m',
   investigationNav: 'Investigation',
   switchLanguage: 'עברית',
   switchLanguageLabel: 'החלפה לעברית',

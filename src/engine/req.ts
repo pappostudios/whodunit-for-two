@@ -30,10 +30,15 @@ export function mustKeys(req: Req | undefined): Set<string> {
   return new Set([...sets[0]].filter((k) => sets.every((s) => s.has(k))));
 }
 
+/** Hebrew final letter forms compare equal to the regular forms (ך→כ, ם→מ, ן→נ, ף→פ, ץ→צ). */
+const HEBREW_FINALS: Record<string, string> = { 'ך': 'כ', 'ם': 'מ', 'ן': 'נ', 'ף': 'פ', 'ץ': 'צ' };
+
+/** Compares answers ignoring case, spaces, punctuation (incl. Hebrew maqaf/geresh), accents and niqqud. */
 export function normalizeAnswer(s: string): string {
   return s
     .normalize('NFKD')
     .replace(/[̀-ͯ]/g, '')
     .toUpperCase()
-    .replace(/[^A-Z0-9֐-׿]/g, '');
+    .replace(/[ךםןףץ]/g, (c) => HEBREW_FINALS[c])
+    .replace(/[^A-Z0-9א-ת]/g, '');
 }
